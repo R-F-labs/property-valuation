@@ -159,9 +159,9 @@ h1 { font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 27px; li
 }
 .help-trigger:hover, .help-trigger:focus { background: var(--accent); color: #fff; outline: none; }
 .regional-bar {
-  display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 16px;
-  align-items: end; background: var(--accent); color: #fff;
-  padding: 16px 18px; margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  background: var(--accent); color: #fff;
+  padding: 14px 18px; margin-bottom: 16px;
 }
 .regional-bar label { color: #fff; }
 .regional-status { font-size: 13px; line-height: 1.45; }
@@ -419,15 +419,7 @@ body.fdes-ce .field:has([data-campo="frente2"]), body.fdes-ce .field:has([data-c
 body.fdes-ce .field:has([data-campo="frente3"]), body.fdes-ce .field:has([data-campo="if3"]),
 body.fdes-ce .field:has([data-campo="frente4"]), body.fdes-ce .field:has([data-campo="if4"]),
 body.fdes-ce .field:has(#desap-frente2), body.fdes-ce #tbl-remanescentes [data-campo="esquina"] { display: none !important; }
-body.profile-national .field:has(#av-zona),
-body.profile-national .field:has(.sel-zona),
-body.profile-national .field:has(#av-fator-regional) { display: none !important; }
-.local-profile-only { display: none !important; }
-body.profile-national .local-profile-only { display: block !important; }
-body.profile-national .grid.local-profile-only { display: grid !important; }
-body.profile-national th.local-profile-only,
-body.profile-national td.local-profile-only { display: table-cell !important; }
-body.profile-national .sp-profile-only { display: none !important; }
+/* Perfil exclusivo São Paulo (IBAPE/SP 2011 · CAJUFA/2019 · SindusCon-SP) */
 
 /* barra de progresso da busca exaustiva do otimizador */
 .otim-prog { height: 8px; background: var(--rule-soft); margin: 10px 0 6px; }
@@ -905,7 +897,7 @@ td input.invalid, td select.invalid {
   background-color: var(--bad-bg) !important;
 }
 
-/* Botão de Demonstração (Maceió) no topo */
+/* Botão de Demonstração (São Paulo) no topo */
 .btn-demo {
   background: linear-gradient(135deg, #0f6475 0%, #178096 100%) !important;
   color: #ffffff !important;
@@ -1220,8 +1212,13 @@ td input.invalid, td select.invalid {
 
   .toolbar {
     flex-direction: column;
-    align-items: stretch;
+    align-items: stretch !important;
     gap: 8px;
+  }
+
+  .toolbar .field {
+    width: 100% !important;
+    min-width: 0 !important;
   }
 
   .toolbar .btn {
@@ -1520,19 +1517,19 @@ td .custom-select-trigger {
       <div class="sub">Homogeneização por fatores · Ross-Heidecke · R-8N · Saneamento ±30% · t-Student</div>
     </div>
     <div class="doc-header-action">
-      <button class="btn btn-demo" id="btn-carregar-demo" type="button" title="Carregar caso real completo de Maceió/AL para demonstração imediata">
+      <button class="btn btn-demo" id="btn-carregar-demo" type="button" title="Carregar caso real completo de São Paulo/SP para demonstração imediata">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <span>Carregar Demonstração (Maceió)</span>
+        <span>Carregar Demonstração (São Paulo)</span>
       </button>
     </div>
   </header>
 
   <div class="regional-bar">
-    <div class="field">
-      <label for="av-uf">UF da metodologia</label>
-      <select id="av-uf"></select>
+    <input type="hidden" id="av-uf" value="SP">
+    <div id="regional-profile-status" class="regional-status" aria-live="polite">
+      <strong>São Paulo (SP) — IBAPE/SP 2011 · CAJUFA/2019 · SindusCon-SP</strong><br>
+      Metodologia oficial incorporada para São Paulo: tabelas de zonas homogêneas, fatores de homogeneização, padrões construtivos (R-8N SindusCon-SP), saneamento ±30% e restrição ambiental CAJUFA/2019.
     </div>
-    <div id="regional-profile-status" class="regional-status" aria-live="polite"></div>
   </div>
 
   <div class="toolbar" id="barra-arquivo" style="align-items:flex-end; margin-bottom:10px">
@@ -1584,12 +1581,12 @@ td .custom-select-trigger {
         <div class="grid g3c">
           <div class="field span2"><label for="av-finalidade">Finalidade da avaliação *</label><input id="av-finalidade" type="text" placeholder="ex.: Determinação de valor de mercado para garantia bancária"></div>
           <div class="field"><label for="av-objetivo">Objetivo / valor procurado *</label><input id="av-objetivo" type="text" placeholder="ex.: Avaliação patrimonial pelo MCDDM e Método Evolutivo"></div>
-          <div class="field"><label for="av-solicitante">Solicitante *</label><input id="av-solicitante" type="text" placeholder="ex.: Banco do Nordeste do Brasil / 1ª Vara Cível de Maceió"></div>
-          <div class="field"><label for="av-proprietario">Proprietário</label><input id="av-proprietario" type="text" placeholder="ex.: Espólio de J. R. Vasconcelos"></div>
+          <div class="field"><label for="av-solicitante">Solicitante *</label><input id="av-solicitante" type="text" placeholder="ex.: Banco Itaú Unibanco / 10ª Vara Cível de São Paulo"></div>
+          <div class="field"><label for="av-proprietario">Proprietário</label><input id="av-proprietario" type="text" placeholder="ex.: Espólio de M. A. Nogueira"></div>
           <div class="field"><label for="av-data-vistoria">Data da vistoria *</label><input id="av-data-vistoria" type="date"></div>
           <div class="field"><label for="av-tipo-vistoria">Tipo de vistoria *</label><select id="av-tipo-vistoria"><option value=""></option><option>Presencial completa</option><option>Presencial simplificada</option><option>Remota/documental</option><option>Não realizada — situação excepcional</option></select></div>
-          <div class="field"><label for="av-matricula">Matrícula do imóvel</label><input id="av-matricula" type="text" placeholder="ex.: Matrícula 48.912 — 1º RGI de Maceió"></div>
-          <div class="field"><label for="av-cartorio">Cartório de Registro de Imóveis</label><input id="av-cartorio" type="text" placeholder="ex.: 1º Ofício de Registro de Imóveis e Notas de Maceió/AL"></div>
+          <div class="field"><label for="av-matricula">Matrícula do imóvel</label><input id="av-matricula" type="text" placeholder="ex.: Matrícula 112.480 — 10º CRI de São Paulo"></div>
+          <div class="field"><label for="av-cartorio">Cartório de Registro de Imóveis</label><input id="av-cartorio" type="text" placeholder="ex.: 10º Oficial de Registro de Imóveis de São Paulo/SP"></div>
           <div class="field span2"><label for="av-documentos">Documentos examinados</label><textarea id="av-documentos" rows="3"></textarea></div>
           <div class="field span2"><label for="av-pressupostos">Pressupostos, ressalvas e condições limitantes</label><textarea id="av-pressupostos" rows="3"></textarea></div>
         </div>
@@ -1601,12 +1598,12 @@ td .custom-select-trigger {
           <div class="field span2"><label for="pro-nome">Nome do responsável *</label><input id="pro-nome" type="text" placeholder="ex.: Eng. Carlos Eduardo V. Lima"></div>
           <div class="field"><label for="pro-titulo">Título profissional *</label><input id="pro-titulo" type="text" placeholder="ex.: Engenheiro Civil / Perito Avaliador"></div>
           <div class="field"><label for="pro-conselho">Conselho profissional *</label><select id="pro-conselho"><option value=""></option><option>CREA</option><option>CAU</option><option>CRECI / CNAI</option></select></div>
-          <div class="field"><label for="pro-registro">Número de registro *</label><input id="pro-registro" type="text" placeholder="ex.: CREA-AL 021489/D"></div>
-          <div class="field"><label for="pro-art-rrt">ART / RRT / Selo CNAI</label><input id="pro-art-rrt" type="text" placeholder="ex.: ART-AL nº 2024/098124"></div>
-          <div class="field"><label for="pro-empresa">Empresa / escritório</label><input id="pro-empresa" type="text" placeholder="ex.: Nordeste Engenharia de Avaliações Ltda."></div>
+          <div class="field"><label for="pro-registro">Número de registro *</label><input id="pro-registro" type="text" placeholder="ex.: CREA-SP 5069123456"></div>
+          <div class="field"><label for="pro-art-rrt">ART / RRT / Selo CNAI</label><input id="pro-art-rrt" type="text" placeholder="ex.: ART-SP nº 2802723024098124"></div>
+          <div class="field"><label for="pro-empresa">Empresa / escritório</label><input id="pro-empresa" type="text" placeholder="ex.: Paulista Engenharia de Avaliações Ltda."></div>
           <div class="field"><label for="pro-cnpj">CNPJ</label><input id="pro-cnpj" type="text" placeholder="ex.: 12.345.678/0001-90"></div>
-          <div class="field"><label for="pro-email">E-mail profissional</label><input id="pro-email" type="email" placeholder="ex.: contato@nordesteavaliacoes.com.br"></div>
-          <div class="field"><label for="pro-telefone">Telefone profissional</label><input id="pro-telefone" type="tel" placeholder="ex.: (82) 3221-4500"></div>
+          <div class="field"><label for="pro-email">E-mail profissional</label><input id="pro-email" type="email" placeholder="ex.: contato@paulistaavaliacoes.com.br"></div>
+          <div class="field"><label for="pro-telefone">Telefone profissional</label><input id="pro-telefone" type="tel" placeholder="ex.: (11) 3045-8200"></div>
         </div>
       </div>
 
@@ -1614,18 +1611,12 @@ td .custom-select-trigger {
         <h2>Referência Metodológica Regional</h2>
         <div id="regional-methodology-warning"></div>
         <div class="grid g3c">
-          <div class="field span2"><label for="regional-study-title">Estudo / norma regional utilizada</label><input id="regional-study-title" type="text" placeholder="ex.: Estudo de Mercado Imobiliário Urbano — Orla de Maceió / IBAPE-AL"></div>
-          <div class="field"><label for="regional-study-entity">Entidade ou autores</label><input id="regional-study-entity" type="text" placeholder="ex.: IBAPE-AL / Peritos Avaliadores de Alagoas"></div>
-          <div class="field"><label for="regional-study-area">Abrangência territorial</label><input id="regional-study-area" type="text" placeholder="ex.: Maceió - Região Litorânea (Jatiúca, Ponta Verde, Pajuçara)"></div>
+          <div class="field span2"><label for="regional-study-title">Estudo / norma regional utilizada</label><input id="regional-study-title" type="text" placeholder="ex.: Norma para Avaliação de Imóveis Urbanos — IBAPE/SP 2011"></div>
+          <div class="field"><label for="regional-study-entity">Entidade ou autores</label><input id="regional-study-entity" type="text" placeholder="ex.: IBAPE/SP"></div>
+          <div class="field"><label for="regional-study-area">Abrangência territorial</label><input id="regional-study-area" type="text" placeholder="ex.: São Paulo — Capital / Região Metropolitana"></div>
           <div class="field"><label for="regional-study-date">Data-base / publicação</label><input id="regional-study-date" type="date"></div>
           <div class="field"><label for="regional-study-valid-until">Validade declarada até</label><input id="regional-study-valid-until" type="date"></div>
-          <div class="field span2"><label for="regional-study-url">URL ou referência bibliográfica</label><input id="regional-study-url" type="url" placeholder="https://ibape-al.org.br/estudos-tecnicos/maceio-2024"></div>
-        </div>
-        <div class="grid g3c local-profile-only" style="margin-top:14px">
-          <div class="field"><label for="av-cub-regime">Regime do CUB estadual</label><select id="av-cub-regime"><option value="normal">Normal</option><option value="desonerado">Desonerado</option></select></div>
-          <div class="field span2"><label for="av-cub-source-url">Relatório oficial do CUB utilizado</label><input id="av-cub-source-url" type="url" placeholder="Cole a URL do relatório mensal oficial"></div>
-          <div class="field"><label for="av-sanitization-apply">Adotar saneamento ±30%</label><select id="av-sanitization-apply"><option value="Não">Não — usar toda a amostra</option><option value="Sim">Sim — adoção técnica expressa</option></select></div>
-          <div class="field span2"><label for="av-sanitization-justification">Fundamentação do saneamento</label><textarea id="av-sanitization-justification" rows="2" placeholder="Informe o estudo local ou a justificativa técnica para adotar o intervalo de ±30%"></textarea></div>
+          <div class="field span2"><label for="regional-study-url">URL ou referência bibliográfica</label><input id="regional-study-url" type="url" placeholder="https://ibape-sp.org.br/..."></div>
         </div>
       </div>
 
@@ -1634,19 +1625,19 @@ td .custom-select-trigger {
         <div class="grid g3c">
           <div class="field span2">
             <label for="av-endereco">Endereço</label>
-            <input id="av-endereco" type="text" placeholder="ex.: Rua Deputado José Lages, 780">
+            <input id="av-endereco" type="text" placeholder="ex.: Rua Mourato Coelho, 840">
           </div>
           <div class="field">
             <label for="av-bairro">Bairro</label>
-            <input id="av-bairro" type="text" placeholder="ex.: Jatiúca">
+            <input id="av-bairro" type="text" placeholder="ex.: Pinheiros">
           </div>
           <div class="field">
             <label for="av-cidade">Cidade</label>
-            <input id="av-cidade" type="text" placeholder="ex.: Maceió">
+            <input id="av-cidade" type="text" placeholder="ex.: São Paulo">
           </div>
           <div class="field">
             <label for="av-cliente">Cliente</label>
-            <input id="av-cliente" type="text" placeholder="ex.: Banco do Nordeste do Brasil">
+            <input id="av-cliente" type="text" placeholder="ex.: Banco Itaú Unibanco S.A.">
           </div>
           <div class="field">
             <label for="av-uso">Uso</label>
@@ -1671,23 +1662,23 @@ td .custom-select-trigger {
           </div>
           <div class="field">
             <label for="av-latitude">Latitude</label>
-            <input id="av-latitude" type="number" step="any" min="-90" max="90" placeholder="ex.: -9.6483">
+            <input id="av-latitude" type="number" step="any" min="-90" max="90" placeholder="ex.: -23.5614">
           </div>
           <div class="field">
             <label for="av-longitude">Longitude</label>
-            <input id="av-longitude" type="number" step="any" min="-180" max="180" placeholder="ex.: -35.7067">
+            <input id="av-longitude" type="number" step="any" min="-180" max="180" placeholder="ex.: -46.6892">
           </div>
           <div class="field span2">
             <label for="av-zoneamento">Zoneamento (descrição municipal)</label>
-            <input id="av-zoneamento" type="text" placeholder="ex.: ZR-4 (Residencial e Comercial)">
+            <input id="av-zoneamento" type="text" placeholder="ex.: ZM (Zona Mista — PDE São Paulo)">
           </div>
           <div class="field">
             <label for="av-ca">Coeficiente de Aproveitamento</label>
-            <input id="av-ca" type="number" step="0.01" min="0" placeholder="ex.: 2.50">
+            <input id="av-ca" type="number" step="0.01" min="0" placeholder="ex.: 2.00">
           </div>
           <div class="field">
             <label for="av-to">Taxa de Ocupação</label>
-            <input id="av-to" type="number" step="0.01" min="0">
+            <input id="av-to" type="number" step="0.01" min="0" placeholder="ex.: 0.70">
           </div>
           <div class="field span2">
             <label for="av-zona">Zona *</label>
@@ -1950,21 +1941,7 @@ td .custom-select-trigger {
 
       <div id="erros-passo-2"></div>
 
-      <div class="panel local-profile-only" id="local-building-catalog-panel">
-        <h2>Catálogo Local de Padrões Construtivos</h2>
-        <p class="hint">No perfil Alagoas, as relações paulistas não são herdadas. Cadastre os multiplicadores locais do R-8N, a vida útil e o residual usados neste trabalho.</p>
-        <div class="grid g3c" style="margin-bottom:12px">
-          <div class="field span2"><label for="local-building-source">Fonte do estudo de custos/padrões</label><input id="local-building-source" type="url" placeholder="URL do estudo, composição ou memória técnica"></div>
-          <div class="field span2"><label for="local-building-justification">Justificativa e abrangência</label><textarea id="local-building-justification" rows="2" placeholder="Explique a origem, data-base, segmento e aplicação dos coeficientes locais"></textarea></div>
-        </div>
-        <div class="table-wrap">
-          <table id="tbl-local-building-classes">
-            <thead><tr><th>Padrão local</th><th>R-8N mín.</th><th>R-8N médio</th><th>R-8N máx.</th><th>Vida útil (anos)</th><th>Residual (0–1)</th><th></th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <button class="btn small" type="button" id="btn-add-local-building-class" style="margin-top:8px">+ Adicionar padrão local</button>
-      </div>
+      <!-- Catálogo construtivo incorporado: IBAPE/SP 2011 + R-8N SindusCon-SP -->
 
       <div class="panel">
         <h2>Benfeitorias do Avaliando</h2>
@@ -2450,7 +2427,7 @@ td .custom-select-trigger {
           <thead>
             <tr>
               <th>Mês/Ano</th>
-              <th class="num" id="indice-r8n-header">R-8N (UF)</th>
+              <th class="num" id="indice-r8n-header">R-8N (SP — SindusCon-SP)</th>
               <th class="num">IGP-M FGV</th>
               <th class="num">IPC - FIPE</th>
               <th class="num">IPCA - IBGE</th>
@@ -2595,58 +2572,22 @@ const MAX_ACCESSORIES = 10;
    below has embedded regional factor tables. Other states use the national
    calculation core with regional presets disabled until a documented local
    study is supplied by the responsible professional. */
-const BRAZILIAN_STATES = [
-  ['AC','Acre'],['AL','Alagoas'],['AP','Amapá'],['AM','Amazonas'],['BA','Bahia'],['CE','Ceará'],
-  ['DF','Distrito Federal'],['ES','Espírito Santo'],['GO','Goiás'],['MA','Maranhão'],['MT','Mato Grosso'],
-  ['MS','Mato Grosso do Sul'],['MG','Minas Gerais'],['PA','Pará'],['PB','Paraíba'],['PR','Paraná'],
-  ['PE','Pernambuco'],['PI','Piauí'],['RJ','Rio de Janeiro'],['RN','Rio Grande do Norte'],
-  ['RS','Rio Grande do Sul'],['RO','Rondônia'],['RR','Roraima'],['SC','Santa Catarina'],
-  ['SP','São Paulo'],['SE','Sergipe'],['TO','Tocantins']
-];
 const REGIONAL_PROFILES = {
   SP: {
-    name: 'São Paulo — IBAPE/SP',
-    description: 'Tabelas incorporadas do IBAPE/SP 2011 para São Paulo-Capital, CAJUFA/2019 para restrição ambiental e R-8N informado para SP.',
+    name: 'São Paulo — IBAPE/SP 2011',
+    description: 'Tabelas incorporadas do IBAPE/SP 2011 para São Paulo-Capital, CAJUFA/2019 para restrição ambiental e R-8N oficial do SindusCon-SP.',
     studyTitle: 'Norma para Avaliação de Imóveis Urbanos — IBAPE/SP 2011',
     entity: 'IBAPE/SP',
     area: 'São Paulo-Capital; uso fora dessa abrangência exige validação pelo responsável',
     url: 'https://biblioteca.ibape-nacional.com.br/wp-content/uploads/2012/09/norma_para_avaliacao_de-im%C3%B3veis-urbanos-IBAPE-SP-2011.pdf'
-  },
-  AL: {
-    name: 'Alagoas — base ABNT/IBAPE-AL + CUB-AL oficial',
-    description: 'O R-8N deve vir do Sinduscon-AL/FIEA. O tratamento segue a ABNT NBR 14653 com dados do mercado local; referências do IBAPE-AL e Sinduscon-AL pré-configuradas.',
-    studyTitle: 'Práticas Avaliatórias e Tratamento por Fatores — ABNT NBR 14653 / IBAPE-AL',
-    entity: 'IBAPE/AL — Instituto Brasileiro de Avaliações e Perícias de Engenharia de Alagoas',
-    area: 'Maceió e Região Metropolitana — Estado de Alagoas',
-    date: '2024-01',
-    validUntil: '2026-12-31',
-    url: 'https://ibape-al.org.br/index.php/avaliacao-de-imoveis-urbanos-por-tratamento-cientifico-inferencia-estatistica-ead-junho-2024/',
-    cubUrl: 'https://sinduscon.fiea.com.br/servicos/cub-m%C2%B2-2/',
-    ibapeUrl: 'https://ibape-al.org.br/index.php/avaliacao-de-imoveis-urbanos-por-tratamento-cientifico-inferencia-estatistica-ead-junho-2024/',
-    buildingSource: 'https://sinduscon.fiea.com.br/servicos/cub-m%C2%B2-2/',
-    buildingJustification: 'Catálogo de padrões construtivos residenciais e comerciais elaborado conforme ABNT NBR 12721 e custos unitários do Sinduscon-AL / FIEA.'
   }
 };
 const SP_PRESET_FACTORS = ['topografia', 'consistencia', 'favela', 'cp', 'cf', 'ce'];
 
-function currentState() { return ($('#av-uf') && $('#av-uf').value) || ''; }
-function usesSaoPauloProfile() { return currentState() === 'SP'; }
-function currentRegionalProfile() {
-  return REGIONAL_PROFILES[currentState()] || {
-    name: (BRAZILIAN_STATES.find(x => x[0] === currentState()) || ['', 'Perfil nacional'])[1] + ' — base nacional',
-    description: 'Não há tabela regional incorporada e verificável para esta UF. Os presets paulistas ficam bloqueados; use apenas fatores respaldados por estudo local documentado.'
-  };
-}
-
-function r8nSourceLabel() {
-  if (usesSaoPauloProfile()) return 'SindusCon-SP';
-  if (currentState() === 'AL') return 'Sinduscon-AL/FIEA';
-  return 'fonte estadual declarada pelo responsável';
-}
-
-const REGIONAL_FIELD_IDS = ['regional-study-title', 'regional-study-entity', 'regional-study-area', 'regional-study-date', 'regional-study-valid-until', 'regional-study-url', 'av-cub-regime', 'av-cub-source-url', 'av-sanitization-apply', 'av-sanitization-justification'];
-const REGIONAL_FORM_CACHE = {};
-let activeRegionalState = '';
+function currentState() { return 'SP'; }
+function usesSaoPauloProfile() { return true; }
+function currentRegionalProfile() { return REGIONAL_PROFILES.SP; }
+function r8nSourceLabel() { return 'SindusCon-SP'; }
 
 /* ================================================================
    UTILITÁRIOS DE DOM
@@ -2655,126 +2596,41 @@ let activeRegionalState = '';
 const $  = (sel, ctx) => (ctx || document).querySelector(sel);
 const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
 
-
 /* ================================================================
-   PADRÕES REGIONAIS DE ALAGOAS E DEMO DE MACEIÓ
+   DEMONSTRAÇÃO DE SÃO PAULO (SP) — IBAPE/SP 2011
    ================================================================ */
-const DEFAULT_ALAGOAS_BUILDING_CLASSES = [
-  { nome: 'Casa Padrão Proletário / Econômico', min: 0.65, med: 0.75, max: 0.85, ic: 50, r: 0.20 },
-  { nome: 'Casa Padrão Médio / Normal',         min: 0.95, med: 1.10, max: 1.25, ic: 60, r: 0.20 },
-  { nome: 'Casa Padrão Superior / Alto',        min: 1.30, med: 1.50, max: 1.70, ic: 65, r: 0.20 },
-  { nome: 'Apartamento Padrão Normal',          min: 0.90, med: 1.05, max: 1.20, ic: 60, r: 0.20 },
-  { nome: 'Galpão / Comercial Simples',         min: 0.70, med: 0.80, max: 0.95, ic: 50, r: 0.15 }
-];
-
-const MACEIO_DEMO_DATA = {"app": "avaliacao-imoveis-terreno-benfeitorias", "versao": 3, "geradoEm": "2024-06-15T14:30:00.000Z", "titulo": "Laudo Pericial de Avalia\u00e7\u00e3o \u2014 Im\u00f3vel Residencial / Terreno na Jati\u00faca (Macei\u00f3/AL)", "grauItem1": "Grau II \u2014 completa quanto aos fatores utilizados no tratamento", "avaliando": {"av-uf": "AL", "av-finalidade": "Garantia Real / Determina\u00e7\u00e3o de Valor de Mercado para Opera\u00e7\u00e3o Banc\u00e1ria", "av-objetivo": "Avalia\u00e7\u00e3o completa do terreno e benfeitorias pelo M\u00e9todo Evolutivo e MCDDM", "av-solicitante": "Banco do Nordeste do Brasil S.A. / 1\u00aa Vara C\u00edvel de Macei\u00f3", "av-proprietario": "Esp\u00f3lio de J. R. Vasconcelos", "av-data-vistoria": "2024-06-10", "av-tipo-vistoria": "Presencial completa", "av-matricula": "48.912 \u2014 1\u00ba Registro Geral de Im\u00f3veis de Macei\u00f3", "av-cartorio": "1\u00ba Of\u00edcio de Registro de Im\u00f3veis e Notas de Macei\u00f3/AL", "av-documentos": "Certid\u00e3o de matr\u00edcula atualizada, espelho de IPTU da Prefeitura de Macei\u00f3, levantamento topogr\u00e1fico planialtim\u00e9trico cadastral e certid\u00e3o de zoneamento.", "av-pressupostos": "Vistoria in loco presencial completa. Situa\u00e7\u00e3o dominial regular. Considerou-se o melhor aproveitamento econ\u00f4mico da gleba e a contemporaneidade dos neg\u00f3cios observados na orla de Macei\u00f3.", "pro-nome": "Eng. Carlos Eduardo V. Lima", "pro-titulo": "Engenheiro Civil / Perito Avaliador", "pro-conselho": "CREA", "pro-registro": "CREA-AL 021489/D", "pro-art-rrt": "ART-AL n\u00ba 2024/098124", "pro-empresa": "Nordeste Engenharia de Avalia\u00e7\u00f5es Ltda.", "pro-cnpj": "12.345.678/0001-90", "pro-email": "contato@nordesteavaliacoes.com.br", "pro-telefone": "(82) 3221-4500", "regional-study-title": "Estudo de Mercado Imobili\u00e1rio Urbano \u2014 Orla e Bairros Nobres de Macei\u00f3", "regional-study-entity": "IBAPE-AL / Engenharia de Avalia\u00e7\u00f5es", "regional-study-area": "Macei\u00f3 - Regi\u00e3o Litor\u00e2nea (Jati\u00faca, Ponta Verde, Paju\u00e7ara)", "regional-study-date": "2024-01-15", "regional-study-valid-until": "2025-01-15", "regional-study-url": "https://ibape-al.org.br/estudos-tecnicos/maceio-2024", "av-cub-regime": "normal", "av-cub-source-url": "https://sinduscon.fiea.com.br/servicos/cub-m%C2%B2-2/", "av-sanitization-apply": "N\u00e3o \u2014 usar toda a amostra", "av-sanitization-justification": "Amostra selecionada em microrregi\u00e3o homog\u00eanea de Macei\u00f3 (Jati\u00faca/Ponta Verde). Dispensado corte estat\u00edstico por se tratar de mercado representativo e sem dispers\u00e3o an\u00f4mala.", "local-building-source": "https://sinduscon.fiea.com.br/ e Refer\u00eancias NBR 12721 / IBAPE-AL", "local-building-justification": "Custos de reprodu\u00e7\u00e3o e coeficientes param\u00e9tricos baseados no CUB/m\u00b2 R-8N do Sinduscon-AL e tipologias construtivas locais de Macei\u00f3.", "av-endereco": "Rua Deputado Jos\u00e9 Lages, 780", "av-bairro": "Jati\u00faca", "av-cidade": "Macei\u00f3", "av-cliente": "Banco do Nordeste do Brasil", "av-uso": "Residencial", "av-mes": "2024-06", "av-setor": "08", "av-quadra": "14", "av-zoneamento": "ZR-4 (Residencial e Comercial)", "av-ca": "2.5", "av-to": "0.7", "av-latitude": "-9.6483", "av-longitude": "-35.7067", "av-area": "450.00", "av-frente1": "15.00", "av-frente2": "", "av-frente3": "", "av-frente4": "", "av-aclive": "3", "av-nivel": "0", "av-consistencia": "1", "av-favela-modo": "acima de 200m", "av-favela-m": "", "av-indice-atualizacao": "IPCA - IBGE", "fator-lig-atualizacao": "Desligado", "fator-lig-transposicao": "Desligado", "fator-lig-topografia": "Ligado", "fator-lig-consistencia": "Ligado", "fator-lig-favela": "Ligado", "av-fator-regional": "N\u00e3o", "av-abunahman": "N\u00e3o", "fator-lig-cp": "Desligado", "fator-lig-cf": "Desligado", "fator-lig-ce": "Desligado", "av-restr-ativa": "N\u00e3o"}, "localBuildingCatalog": [{"nome": "Casa Padr\u00e3o Prolet\u00e1rio / Econ\u00f4mico", "min": 0.65, "med": 0.75, "max": 0.85, "ic": 50, "r": 0.2}, {"nome": "Casa Padr\u00e3o M\u00e9dio / Normal", "min": 0.95, "med": 1.1, "max": 1.25, "ic": 60, "r": 0.2}, {"nome": "Casa Padr\u00e3o Superior / Alto", "min": 1.3, "med": 1.5, "max": 1.7, "ic": 65, "r": 0.2}, {"nome": "Apartamento Padr\u00e3o Normal", "min": 0.9, "med": 1.05, "max": 1.2, "ic": 60, "r": 0.2}, {"nome": "Galp\u00e3o / Comercial Simples", "min": 0.7, "med": 0.8, "max": 0.95, "ic": 50, "r": 0.15}], "propertyPhotos": [{"src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_7904%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f6475%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23152b3a%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url%28%23g_7904%29%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22%27IBM%20Plex%20Sans%27%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EFachada%20Principal%20%E2%80%94%20Rua%20Dep.%20Jos%C3%A9%20Lages%2C%20780%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22%27IBM%20Plex%20Sans%27%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3EIm%C3%B3vel%20Avaliando%20%C2%B7%20Jati%C3%BAca%2C%20Macei%C3%B3/AL%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22%27IBM%20Plex%20Mono%27%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3EMacei%C3%B3%20-%20AL%20%C2%B7%20ABNT%20NBR%2014653-2%3C/text%3E%0A%3C/svg%3E", "caption": "Vista frontal do terreno e benfeitorias na Rua Dep. Jos\u00e9 Lages, Jati\u00faca"}, {"src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_9614%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23152b3a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23152b3a%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url%28%23g_9614%29%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22%27IBM%20Plex%20Sans%27%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EVista%20do%20Terreno%20e%20Recuos%20Laterais%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22%27IBM%20Plex%20Sans%27%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3ETopografia%20Plana%20%C2%B7%20450%2C00%20m%C2%B2%20%C2%B7%20Jati%C3%BAca%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22%27IBM%20Plex%20Mono%27%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3EMacei%C3%B3%20-%20AL%20%C2%B7%20ABNT%20NBR%2014653-2%3C/text%3E%0A%3C/svg%3E", "caption": "Recuo lateral e estado de conserva\u00e7\u00e3o geral da edifica\u00e7\u00e3o"}], "benfeitorias": [{"descricao": "Casa Residencial Unifamiliar em Alvenaria", "area": "220.00", "idade": "12", "classificacao": "Casa Padr\u00e3o M\u00e9dio / Normal", "intervalo": "med", "estado": "d"}], "acessorios": [{"descricao": "Muro perimetral em alvenaria rebocada e pintada com port\u00e3o de correr", "quantidade": "55.00", "unidade": "m", "custo": "190.00"}, {"descricao": "Piscina em alvenaria estrutural com deck antiderrapante", "quantidade": "28.00", "unidade": "m\u00b2", "custo": "1250.00"}], "elementos": [{"codigo": "EL-01", "fonte": "Imobili\u00e1ria M\u00e1rcio Rap\u00f4so / ZAP Im\u00f3veis (Ref. 9841)", "url": "https://www.zapimoveis.com.br/imovel/venda-terreno-maceio-jatiuca-9841", "sourceUrl": "https://www.zapimoveis.com.br/imovel/venda-terreno-maceio-jatiuca-9841", "sourceId": "ZAP-9841", "capturedAt": "2024-06-10T10:00", "imobiliaria": "M\u00e1rcio Rap\u00f4so Im\u00f3veis", "contato": "Corretor Andr\u00e9", "telefone": "(82) 99123-4567", "endereco": "Rua Prefeito Abdon Arroxelas, 310", "bairro": "Ponta Verde", "cidade": "Macei\u00f3", "uf": "AL", "latitude": "-9.6550", "longitude": "-35.7020", "inclusionReason": "Terreno contempor\u00e2neo de meio de quadra na Ponta Verde com caracter\u00edsticas compar\u00e1veis.", "preco": "1150000", "fatorOferta": "0.90", "areaTerreno": "480.00", "frente1": "16.00", "aclive": "3", "nivel": "0", "consistencia": "1", "favelaModo": "acima de 200m", "considerar": "Sim", "fotos": ["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_9519%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231f4068%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23152b3a%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url%28%23g_9519%29%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22%27IBM%20Plex%20Sans%27%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EElemento%2001%20%E2%80%94%20Ponta%20Verde%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22%27IBM%20Plex%20Sans%27%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3ERua%20Pref.%20Abdon%20Arroxelas%2C%20310%20%C2%B7%20480%20m%C2%B2%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22%27IBM%20Plex%20Mono%27%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3EMacei%C3%B3%20-%20AL%20%C2%B7%20ABNT%20NBR%2014653-2%3C/text%3E%0A%3C/svg%3E"]}, {"codigo": "EL-02", "fonte": "Viva Real / Corretores Associados Macei\u00f3 (Ref. 4310)", "url": "https://www.vivareal.com.br/imovel/terreno-maceio-jatiuca-4310", "sourceUrl": "https://www.vivareal.com.br/imovel/terreno-maceio-jatiuca-4310", "sourceId": "VR-4310", "capturedAt": "2024-06-10T10:30", "imobiliaria": "Corretores Associados Macei\u00f3", "contato": "Corretora Carla", "telefone": "(82) 98877-2233", "endereco": "Av. Dr. J\u00falio Marques Luz, 1420", "bairro": "Jati\u00faca", "cidade": "Macei\u00f3", "uf": "AL", "latitude": "-9.6450", "longitude": "-35.7080", "inclusionReason": "Im\u00f3vel situado na principal avenida comercial e residencial da Jati\u00faca.", "preco": "980000", "fatorOferta": "0.90", "areaTerreno": "420.00", "frente1": "14.00", "aclive": "3", "nivel": "0", "consistencia": "1", "favelaModo": "acima de 200m", "considerar": "Sim", "fotos": ["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_8187%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23162447%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23152b3a%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url%28%23g_8187%29%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22%27IBM%20Plex%20Sans%27%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EElemento%2002%20%E2%80%94%20Jati%C3%BAca%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22%27IBM%20Plex%20Sans%27%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3EAv.%20Dr.%20J%C3%BAlio%20Marques%20Luz%2C%201420%20%C2%B7%20420%20m%C2%B2%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22%27IBM%20Plex%20Mono%27%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3EMacei%C3%B3%20-%20AL%20%C2%B7%20ABNT%20NBR%2014653-2%3C/text%3E%0A%3C/svg%3E"]}, {"codigo": "EL-03", "fonte": "OLX Im\u00f3veis Macei\u00f3 (An\u00fancio 88219401)", "url": "https://al.olx.com.br/imoveis/terreno-jatiuca-88219401", "sourceUrl": "https://al.olx.com.br/imoveis/terreno-jatiuca-88219401", "sourceId": "OLX-88219401", "capturedAt": "2024-06-10T11:00", "imobiliaria": "Particular / Perito Local", "contato": "Eng. Roberto", "telefone": "(82) 99654-1122", "endereco": "Rua Eng. Paulo Brand\u00e3o Nogueira, 250", "bairro": "Jati\u00faca", "cidade": "Macei\u00f3", "uf": "AL", "latitude": "-9.6410", "longitude": "-35.7030", "inclusionReason": "Terreno plano de padr\u00e3o similar no miolo da Jati\u00faca.", "preco": "1180000", "fatorOferta": "0.90", "areaTerreno": "500.00", "frente1": "15.00", "aclive": "3", "nivel": "0", "consistencia": "1", "favelaModo": "acima de 200m", "considerar": "Sim", "fotos": ["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_7365%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f6475%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23152b3a%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url%28%23g_7365%29%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22%27IBM%20Plex%20Sans%27%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EElemento%2003%20%E2%80%94%20Jati%C3%BAca%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22%27IBM%20Plex%20Sans%27%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3ERua%20Eng.%20Paulo%20Brand%C3%A3o%20Nogueira%2C%20250%20%C2%B7%20500%20m%C2%B2%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22%27IBM%20Plex%20Mono%27%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3EMacei%C3%B3%20-%20AL%20%C2%B7%20ABNT%20NBR%2014653-2%3C/text%3E%0A%3C/svg%3E"]}, {"codigo": "EL-04", "fonte": "ZAP Im\u00f3veis / Nogueira Im\u00f3veis AL", "url": "https://www.zapimoveis.com.br/imovel/terreno-jatiuca-5520", "sourceUrl": "https://www.zapimoveis.com.br/imovel/terreno-jatiuca-5520", "sourceId": "ZAP-5520", "capturedAt": "2024-06-10T11:15", "imobiliaria": "Nogueira Im\u00f3veis", "contato": "Plant\u00e3o de Vendas", "telefone": "(82) 98111-9988", "endereco": "Rua Hamilton de Barros Soutinho, 180", "bairro": "Jati\u00faca", "cidade": "Macei\u00f3", "uf": "AL", "latitude": "-9.6470", "longitude": "-35.7050", "inclusionReason": "Loteamento consolidado vizinho ao im\u00f3vel avaliando.", "preco": "1050000", "fatorOferta": "0.90", "areaTerreno": "450.00", "frente1": "15.00", "aclive": "3", "nivel": "0", "consistencia": "1", "favelaModo": "acima de 200m", "considerar": "Sim", "fotos": ["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_1575%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231b262c%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23152b3a%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url%28%23g_1575%29%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22%27IBM%20Plex%20Sans%27%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EElemento%2004%20%E2%80%94%20Jati%C3%BAca%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22%27IBM%20Plex%20Sans%27%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3ERua%20Hamilton%20de%20Barros%20Soutinho%2C%20180%20%C2%B7%20450%20m%C2%B2%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22%27IBM%20Plex%20Mono%27%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3EMacei%C3%B3%20-%20AL%20%C2%B7%20ABNT%20NBR%2014653-2%3C/text%3E%0A%3C/svg%3E"]}, {"codigo": "EL-05", "fonte": "Im\u00f3veis Alagoas Portal (Ref. 7701)", "url": "https://www.imoveisalagoas.com.br/terreno-jatiuca-7701", "sourceUrl": "https://www.imoveisalagoas.com.br/terreno-jatiuca-7701", "sourceId": "AL-7701", "capturedAt": "2024-06-10T11:45", "imobiliaria": "Im\u00f3veis Alagoas", "contato": "Marcos Silva", "telefone": "(82) 99933-7766", "endereco": "Rua Jos\u00e9 Maia Gomes, 95", "bairro": "Jati\u00faca", "cidade": "Macei\u00f3", "uf": "AL", "latitude": "-9.6490", "longitude": "-35.7090", "inclusionReason": "Oferta contempor\u00e2nea em rua residencial pavimentada.", "preco": "950000", "fatorOferta": "0.90", "areaTerreno": "400.00", "frente1": "13.50", "aclive": "3", "nivel": "0", "consistencia": "1", "favelaModo": "acima de 200m", "considerar": "Sim", "fotos": ["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_3574%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232d4059%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23152b3a%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url%28%23g_3574%29%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22%27IBM%20Plex%20Sans%27%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EElemento%2005%20%E2%80%94%20Jati%C3%BAca%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22%27IBM%20Plex%20Sans%27%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3ERua%20Jos%C3%A9%20Maia%20Gomes%2C%2095%20%C2%B7%20400%20m%C2%B2%3C/text%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22%27IBM%20Plex%20Mono%27%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3EMacei%C3%B3%20-%20AL%20%C2%B7%20ABNT%20NBR%2014653-2%3C/text%3E%0A%3C/svg%3E"]}], "indices": {"uf": "AL", "rows": {"2024-01": {"r8n": 2620.4, "r8n_AL": 2620.4, "igpm": 1128.5, "ipc": 1090.2, "ipca": 6780.1}, "2024-02": {"r8n": 2635.1, "r8n_AL": 2635.1, "igpm": 1134.1, "ipc": 1095.8, "ipca": 6820.3}, "2024-03": {"r8n": 2648.8, "r8n_AL": 2648.8, "igpm": 1132.8, "ipc": 1098.4, "ipca": 6835.0}, "2024-04": {"r8n": 2662.3, "r8n_AL": 2662.3, "igpm": 1136.2, "ipc": 1102.1, "ipca": 6850.5}, "2024-05": {"r8n": 2675.9, "r8n_AL": 2675.9, "igpm": 1145.7, "ipc": 1107.0, "ipca": 6882.2}, "2024-06": {"r8n": 2684.5, "r8n_AL": 2684.5, "igpm": 1154.9, "ipc": 1112.5, "ipca": 6896.7}}}};
+const SAO_PAULO_DEMO_DATA = {"app":"avaliacao-imoveis-terreno-benfeitorias","versao":3,"geradoEm":"2024-06-15T14:30:00.000Z","titulo":"Laudo Pericial de Avaliação — Imóvel Residencial / Terreno em Pinheiros (São Paulo/SP)","grauItem1":"3","avaliando":{"av-uf":"SP","av-finalidade":"Garantia Real / Determinação de Valor de Mercado para Operação Bancária","av-objetivo":"Avaliação completa do terreno e benfeitorias pelo Método Evolutivo e MCDDM (IBAPE/SP 2011)","av-solicitante":"Banco Itaú Unibanco S.A. / 10ª Vara Cível de São Paulo","av-proprietario":"Espólio de M. A. Nogueira","av-data-vistoria":"2024-06-10","av-tipo-vistoria":"Presencial completa","av-matricula":"112.480 — 10º Registro de Imóveis de São Paulo","av-cartorio":"10º Oficial de Registro de Imóveis de São Paulo/SP","av-documentos":"Certidão de matrícula atualizada (10º CRI-SP), espelho de IPTU da Prefeitura de São Paulo (SQL 015.042.0018-4), levantamento planialtimétrico cadastral e consulta ao GeoSampa.","av-pressupostos":"Vistoria in loco presencial completa. Situação dominial regular. Adotou-se a Norma para Avaliação de Imóveis Urbanos do IBAPE/SP (2011) e ABNT NBR 14653-1 e 14653-2, com R-8N oficial do SindusCon-SP.","pro-nome":"Eng. Carlos Eduardo V. Lima","pro-titulo":"Engenheiro Civil / Perito Avaliador","pro-conselho":"CREA","pro-registro":"CREA-SP 5069123456","pro-art-rrt":"ART-SP nº 2802723024098124","pro-empresa":"Paulista Engenharia de Avaliações Ltda.","pro-cnpj":"12.345.678/0001-90","pro-email":"contato@paulistaavaliacoes.com.br","pro-telefone":"(11) 3045-8200","regional-study-title":"Norma para Avaliação de Imóveis Urbanos — IBAPE/SP 2011","regional-study-entity":"IBAPE/SP","regional-study-area":"São Paulo — Capital (Zona Oeste / Pinheiros e entorno)","regional-study-date":"2011-08-01","regional-study-valid-until":"2026-12-31","regional-study-url":"https://biblioteca.ibape-nacional.com.br/wp-content/uploads/2012/09/norma_para_avaliacao_de-im%C3%B3veis-urbanos-IBAPE-SP-2011.pdf","av-endereco":"Rua Mourato Coelho, 840","av-bairro":"Pinheiros","av-cidade":"São Paulo","av-cliente":"Banco Itaú Unibanco S.A.","av-uso":"Residencial","av-mes":"2024-06","av-setor":"015","av-quadra":"042","av-zoneamento":"ZM (Zona Mista — PDE São Paulo)","av-ca":"2.00","av-to":"0.70","av-latitude":"-23.5614","av-longitude":"-46.6892","av-zona":"1","av-area":"360.00","av-frente1":"12.00","av-if1":"1.00","av-frente2":"","av-if2":"","av-frente3":"","av-if3":"","av-frente4":"","av-if4":"","av-aclive":"0","av-nivel":"","av-consistencia":"0","av-favela-modo":"acima","av-favela-m":"","av-indice":"Índice Fiscal","av-ano-indice":"2024","av-indice-atualizacao":"IPC - FIPE","fator-lig-atualizacao":"Ligado","fator-lig-transposicao":"Ligado","fator-lig-topografia":"Ligado","fator-lig-consistencia":"Ligado","fator-lig-favela":"Ligado","av-fator-regional":"Não","av-abunahman":"Não","fator-lig-cp":"Ligado","fator-lig-cf":"Ligado","fator-lig-ce":"Ligado","av-restr-ativa":"Não"},"propertyPhotos":[{"src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_sp%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f6475%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23152b3a%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url(%23g_sp)%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EFachada%20Principal%20%E2%80%94%20Rua%20Mourato%20Coelho%2C%20840%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3EIm%C3%B3vel%20Avaliando%20%C2%B7%20Pinheiros%2C%20S%C3%A3o%20Paulo%2FSP%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22'IBM%20Plex%20Mono'%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3ES%C3%A3o%20Paulo%20-%20SP%20%C2%B7%20IBAPE%2FSP%202011%20%C2%B7%20ABNT%20NBR%2014653-2%3C%2Ftext%3E%0A%3C%2Fsvg%3E","caption":"Vista frontal do terreno e residência na Rua Mourato Coelho, Pinheiros"},{"src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_sp%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23152b3a%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231f4068%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url(%23g_sp)%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EVista%20do%20Terreno%20e%20Recuos%20Laterais%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3ETopografia%20Plana%20%C2%B7%20360%2C00%20m%C2%B2%20%C2%B7%20Pinheiros%2FSP%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22'IBM%20Plex%20Mono'%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3ES%C3%A3o%20Paulo%20-%20SP%20%C2%B7%20IBAPE%2FSP%202011%20%C2%B7%20ABNT%20NBR%2014653-2%3C%2Ftext%3E%0A%3C%2Fsvg%3E","caption":"Recuo lateral, testada de 12,00 m e estado de conservação geral da edificação"}],"benfeitorias":[{"descricao":"Casa Residencial Unifamiliar em Alvenaria (Padrão Médio)","area":"210.00","idade":"15","classificacao":"6","intervalo":"1","estado":"2"}],"acessorios":[{"descricao":"Muro perimetral em alvenaria rebocada e pintada com portão automatizado","quantidade":"48.00","unidade":"m","custo":"240.00"},{"descricao":"Piscina em alvenaria estrutural com deck em pedra natural","quantidade":"24.00","unidade":"m²","custo":"1450.00"}],"elementos":[{"codigo":"EL-01","url":"https://www.zapimoveis.com.br/imovel/venda-terreno-sp-pinheiros-9841","sourceUrl":"https://www.zapimoveis.com.br/imovel/venda-terreno-sp-pinheiros-9841","sourceId":"ZAP-SP-9841","capturedAt":"2024-06-10T10:00","imobiliaria":"Coelho da Fonseca Imóveis","contato":"Corretor André Silva","telefone":"(11) 99123-4567","endereco":"Rua Fradique Coutinho, 920","bairro":"Pinheiros","cidade":"São Paulo","uf":"SP","latitude":"-23.5625","longitude":"-46.6905","uso":"Residencial","mes":"2024-06","inclusionReason":"Terreno contemporâneo de meio de quadra em Pinheiros com características comparáveis.","preco":"3950000","fatorOferta":"0.90","areaTerreno":"380.00","frente1":"12.50","if1":"1.00","aclive":"0","nivel":"","consistencia":"0","favelaModo":"acima","considerar":"Sim","fotos":["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_sp%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231f4068%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23152b3a%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url(%23g_sp)%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EElemento%2001%20%E2%80%94%20Pinheiros%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3ERua%20Fradique%20Coutinho%2C%20920%20%C2%B7%20380%20m%C2%B2%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22'IBM%20Plex%20Mono'%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3ES%C3%A3o%20Paulo%20-%20SP%20%C2%B7%20IBAPE%2FSP%202011%20%C2%B7%20ABNT%20NBR%2014653-2%3C%2Ftext%3E%0A%3C%2Fsvg%3E"]},{"codigo":"EL-02","url":"https://www.vivareal.com.br/imovel/terreno-sp-pinheiros-4310","sourceUrl":"https://www.vivareal.com.br/imovel/terreno-sp-pinheiros-4310","sourceId":"VR-SP-4310","capturedAt":"2024-06-10T10:30","imobiliaria":"Lopes Consultoria de Imóveis","contato":"Corretora Carla Mendes","telefone":"(11) 98877-2233","endereco":"Rua Mateus Grou, 415","bairro":"Pinheiros","cidade":"São Paulo","uf":"SP","latitude":"-23.5631","longitude":"-46.6878","uso":"Residencial","mes":"2024-05","inclusionReason":"Lote urbano situado no mesmo miolo residencial/misto de Pinheiros.","preco":"3480000","fatorOferta":"0.90","areaTerreno":"340.00","frente1":"11.00","if1":"1.00","aclive":"0","nivel":"","consistencia":"0","favelaModo":"acima","considerar":"Sim","fotos":["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_sp%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23162447%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23152b3a%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url(%23g_sp)%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EElemento%2002%20%E2%80%94%20Pinheiros%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3ERua%20Mateus%20Grou%2C%20415%20%C2%B7%20340%20m%C2%B2%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22'IBM%20Plex%20Mono'%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3ES%C3%A3o%20Paulo%20-%20SP%20%C2%B7%20IBAPE%2FSP%202011%20%C2%B7%20ABNT%20NBR%2014653-2%3C%2Ftext%3E%0A%3C%2Fsvg%3E"]},{"codigo":"EL-03","url":"https://www.imovelweb.com.br/terreno-vila-madalena-88219","sourceUrl":"https://www.imovelweb.com.br/terreno-vila-madalena-88219","sourceId":"IW-SP-88219","capturedAt":"2024-06-10T11:00","imobiliaria":"Fernandez Mera Imóveis","contato":"Eng. Roberto Alves","telefone":"(11) 99654-1122","endereco":"Rua Aspicuelta, 510","bairro":"Vila Madalena","cidade":"São Paulo","uf":"SP","latitude":"-23.5568","longitude":"-46.6912","uso":"Residencial","mes":"2024-06","inclusionReason":"Terreno plano de padrão similar na divisa Pinheiros / Vila Madalena.","preco":"4200000","fatorOferta":"0.90","areaTerreno":"400.00","frente1":"13.00","if1":"1.00","aclive":"0","nivel":"","consistencia":"0","favelaModo":"acima","considerar":"Sim","fotos":["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_sp%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f6475%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23152b3a%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url(%23g_sp)%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EElemento%2003%20%E2%80%94%20Vila%20Madalena%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3ERua%20Aspicuelta%2C%20510%20%C2%B7%20400%20m%C2%B2%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22'IBM%20Plex%20Mono'%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3ES%C3%A3o%20Paulo%20-%20SP%20%C2%B7%20IBAPE%2FSP%202011%20%C2%B7%20ABNT%20NBR%2014653-2%3C%2Ftext%3E%0A%3C%2Fsvg%3E"]},{"codigo":"EL-04","url":"https://www.zapimoveis.com.br/imovel/terreno-pinheiros-5520","sourceUrl":"https://www.zapimoveis.com.br/imovel/terreno-pinheiros-5520","sourceId":"ZAP-SP-5520","capturedAt":"2024-06-10T11:15","imobiliaria":"Abyara Brokers","contato":"Plantão Pinheiros","telefone":"(11) 98111-9988","endereco":"Rua Simão Álvares, 630","bairro":"Pinheiros","cidade":"São Paulo","uf":"SP","latitude":"-23.5640","longitude":"-46.6885","uso":"Residencial","mes":"2024-06","inclusionReason":"Lote consolidado vizinho ao imóvel avaliando com mesma zona homogênea.","preco":"3680000","fatorOferta":"0.90","areaTerreno":"355.00","frente1":"12.00","if1":"1.00","aclive":"0","nivel":"","consistencia":"0","favelaModo":"acima","considerar":"Sim","fotos":["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_sp%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231b262c%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23152b3a%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url(%23g_sp)%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EElemento%2004%20%E2%80%94%20Pinheiros%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3ERua%20Sim%C3%A3o%20%C3%81lvares%2C%20630%20%C2%B7%20355%20m%C2%B2%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22'IBM%20Plex%20Mono'%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3ES%C3%A3o%20Paulo%20-%20SP%20%C2%B7%20IBAPE%2FSP%202011%20%C2%B7%20ABNT%20NBR%2014653-2%3C%2Ftext%3E%0A%3C%2Fsvg%3E"]},{"codigo":"EL-05","url":"https://www.vivareal.com.br/imovel/terreno-pinheiros-7701","sourceUrl":"https://www.vivareal.com.br/imovel/terreno-pinheiros-7701","sourceId":"VR-SP-7701","capturedAt":"2024-06-10T11:45","imobiliaria":"Shprime Imóveis","contato":"Marcos Ferreira","telefone":"(11) 99933-7766","endereco":"Rua Artur de Azevedo, 1180","bairro":"Pinheiros","cidade":"São Paulo","uf":"SP","latitude":"-23.5602","longitude":"-46.6854","uso":"Residencial","mes":"2024-05","inclusionReason":"Oferta contemporânea em via consolidada de Pinheiros com frente regular.","preco":"3350000","fatorOferta":"0.90","areaTerreno":"320.00","frente1":"10.50","if1":"1.00","aclive":"0","nivel":"","consistencia":"0","favelaModo":"acima","considerar":"Sim","fotos":["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_sp%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232d4059%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23152b3a%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url(%23g_sp)%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EElemento%2005%20%E2%80%94%20Pinheiros%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3ERua%20Artur%20de%20Azevedo%2C%201180%20%C2%B7%20320%20m%C2%B2%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22'IBM%20Plex%20Mono'%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3ES%C3%A3o%20Paulo%20-%20SP%20%C2%B7%20IBAPE%2FSP%202011%20%C2%B7%20ABNT%20NBR%2014653-2%3C%2Ftext%3E%0A%3C%2Fsvg%3E"]},{"codigo":"EL-06","url":"https://www.zapimoveis.com.br/imovel/terreno-pinheiros-6612","sourceUrl":"https://www.zapimoveis.com.br/imovel/terreno-pinheiros-6612","sourceId":"ZAP-SP-6612","capturedAt":"2024-06-10T12:10","imobiliaria":"Bossa Nova Sotheby’s","contato":"Juliana Costa","telefone":"(11) 98444-3322","endereco":"Rua Cônego Eugênio Leite, 740","bairro":"Pinheiros","cidade":"São Paulo","uf":"SP","latitude":"-23.5619","longitude":"-46.6869","uso":"Residencial","mes":"2024-06","inclusionReason":"Terreno urbano contemporâneo em quadra adjacente, padrão equivalente.","preco":"3820000","fatorOferta":"0.90","areaTerreno":"365.00","frente1":"12.00","if1":"1.00","aclive":"0","nivel":"","consistencia":"0","favelaModo":"acima","considerar":"Sim","fotos":["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g_sp%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f6475%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231b262c%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22url(%23g_sp)%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22352%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%2C6%22%20opacity%3D%220.4%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22170%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M285%20170%20L315%20170%20M300%20155%20L300%20185%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22260%22%20fill%3D%22%23ffffff%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3EElemento%2006%20%E2%80%94%20Pinheiros%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22292%22%20fill%3D%22%23dceff2%22%20font-family%3D%22'IBM%20Plex%20Sans'%2C%20sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3ERua%20C%C3%B4nego%20Eug%C3%AAnio%20Leite%2C%20740%20%C2%B7%20365%20m%C2%B2%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22340%22%20fill%3D%22%239fb2ba%22%20font-family%3D%22'IBM%20Plex%20Mono'%2C%20monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3ES%C3%A3o%20Paulo%20-%20SP%20%C2%B7%20IBAPE%2FSP%202011%20%C2%B7%20ABNT%20NBR%2014653-2%3C%2Ftext%3E%0A%3C%2Fsvg%3E"]}]};
 
 let HAS_USER_INTERACTED = false;
 
 function initializeRegionalProfiles() {
-  const stateSelect = $('#av-uf');
-  stateSelect.innerHTML = '<option value="">Selecione a UF</option>';
-  BRAZILIAN_STATES.forEach(([code, name]) => stateSelect.appendChild(el('option', { value: code, text: code + ' — ' + name })));
-  stateSelect.value = 'AL';
-  stateSelect.addEventListener('change', () => {
-    applyRegionalProfile(true);
-    renderIndexData();
-    recalculateAll();
-  });
-  $('#av-cub-regime').addEventListener('change', () => {
-    applyRegionalProfile(false);
-    renderIndexData();
-    recalculateAll();
-  });
+  const uf = $('#av-uf');
+  if (uf) uf.value = 'SP';
 }
 
 function applyRegionalProfile(fromUser) {
   const profile = currentRegionalProfile();
-  const isSP = usesSaoPauloProfile();
-  const nextState = currentState();
-  if (fromUser && activeRegionalState !== nextState) {
-    if (activeRegionalState) {
-      REGIONAL_FORM_CACHE[activeRegionalState] = Object.fromEntries(REGIONAL_FIELD_IDS.map(id => [id, $('#' + id).value]));
-    }
-    const cached = REGIONAL_FORM_CACHE[nextState];
-    REGIONAL_FIELD_IDS.forEach(id => { $('#' + id).value = cached ? (cached[id] || '') : ''; });
-  }
-  activeRegionalState = nextState;
-  document.body.classList.toggle('profile-national', !isSP);
   const status = $('#regional-profile-status');
-  status.innerHTML = '<strong>' + esc(profile.name) + '</strong><br>' + esc(profile.description);
-  status.classList.toggle('regional-warning', !isSP);
-
-  SP_PRESET_FACTORS.forEach(key => {
-    const control = $('#fator-lig-' + key);
-    if (!control) return;
-    if (!isSP) {
-      if (control.value === 'Ligado') control.dataset.profileDisabled = '1';
-      control.value = 'Desligado';
-      control.disabled = true;
-    } else {
-      control.disabled = false;
-      if (control.dataset.profileDisabled === '1') control.value = 'Ligado';
-      delete control.dataset.profileDisabled;
-    }
-  });
-
-  const zone = $('#av-zona');
-  if (zone) {
-    zone.disabled = !isSP;
-    if (!isSP) zone.value = '';
+  if (status) {
+    status.innerHTML = '<strong>' + esc(profile.name) + '</strong><br>' + esc(profile.description);
   }
-  const restriction = $('#av-restr-ativa');
-  if (restriction) {
-    restriction.disabled = !isSP;
-    if (!isSP) restriction.value = 'Não';
-  }
-  const restrictionPanel = $('#environmental-restriction-panel');
-  if (restrictionPanel) restrictionPanel.hidden = !isSP;
-
   const warning = $('#regional-methodology-warning');
   if (warning) {
-    if (isSP) {
-      warning.innerHTML = '<div class="box-ok">✅ Perfil incorporado: IBAPE/SP 2011. Confirme a abrangência territorial e a validade do estudo para o mercado analisado.</div>';
-    } else if (currentState() === 'AL') {
-      warning.innerHTML = '<div class="box-ok">✅ Perfil Alagoas: use o R-8N mensal publicado pelo <a href="' + profile.cubUrl + '" target="_blank" rel="noopener noreferrer">Sinduscon-AL/FIEA</a>. O <a href="' + profile.ibapeUrl + '" target="_blank" rel="noopener noreferrer">IBAPE/AL</a> divulga capacitação em tratamento científico/inferência conforme a NBR 14653, mas não foi localizada tabela regional pública de coeficientes para incorporação automática. Informe abaixo o estudo de mercado efetivamente usado.</div>';
-    } else {
-      warning.innerHTML = '<div class="box-warn">⚠️ A NBR 14653 é nacional, mas os fatores não são automaticamente estaduais. Informe abaixo o estudo local utilizado. Sem isso, os fatores paulistas permanecem neutros e não entram no cálculo.</div>';
-    }
+    warning.innerHTML = '<div class="box-ok">✅ Perfil incorporado: IBAPE/SP 2011 + R-8N SindusCon-SP. Confirme a abrangência territorial e a validade do estudo para o mercado analisado.</div>';
   }
-
-  if (isSP && fromUser) {
-    if (!$('#regional-study-title').value) $('#regional-study-title').value = profile.studyTitle;
-    if (!$('#regional-study-entity').value) $('#regional-study-entity').value = profile.entity;
-    if (!$('#regional-study-area').value) $('#regional-study-area').value = profile.area;
-    if (!$('#regional-study-url').value) $('#regional-study-url').value = profile.url;
-  }
-  if (!isSP) {
-    if (!$('#av-cub-regime').value) $('#av-cub-regime').value = 'normal';
-    if (!$('#av-sanitization-apply').value) $('#av-sanitization-apply').value = 'Não';
-    if (currentState() === 'AL') {
-      if (!$('#regional-study-title').value) $('#regional-study-title').value = profile.studyTitle || '';
-      if (!$('#regional-study-entity').value) $('#regional-study-entity').value = profile.entity || '';
-      if (!$('#regional-study-area').value) $('#regional-study-area').value = profile.area || '';
-      if (!$('#regional-study-date').value) $('#regional-study-date').value = profile.date || '2024-01';
-      if (!$('#regional-study-url').value) $('#regional-study-url').value = profile.url || profile.ibapeUrl || '';
-      if (!$('#av-cub-source-url').value) $('#av-cub-source-url').value = profile.cubUrl || '';
-      if (!$('#local-building-source').value) $('#local-building-source').value = profile.buildingSource || profile.cubUrl || '';
-      if (!$('#local-building-justification').value) $('#local-building-justification').value = profile.buildingJustification || '';
-      if (!$('#av-sanitization-justification').value) {
-        $('#av-sanitization-justification').value = 'Critério de Chauvenet / saneamento amostral no intervalo de ±30% conforme ABNT NBR 14653-2 item 8.2.1.4 para o mercado de Alagoas.';
-      }
-    }
+  if (fromUser) {
+    if ($('#regional-study-title') && !$('#regional-study-title').value) $('#regional-study-title').value = profile.studyTitle;
+    if ($('#regional-study-entity') && !$('#regional-study-entity').value) $('#regional-study-entity').value = profile.entity;
+    if ($('#regional-study-area') && !$('#regional-study-area').value) $('#regional-study-area').value = profile.area;
+    if ($('#regional-study-url') && !$('#regional-study-url').value) $('#regional-study-url').value = profile.url;
   }
   const r8Header = $('#indice-r8n-header');
-  if (r8Header) r8Header.textContent = 'R-8N (' + (currentState() || 'UF') + (usesSaoPauloProfile() ? '' : ' — ' + ($('#av-cub-regime').value === 'desonerado' ? 'desonerado' : 'normal')) + ')';
+  if (r8Header) r8Header.textContent = 'R-8N (SP — SindusCon-SP)';
   refreshBuildingClassSelects();
 }
 
 function effectiveIndexKey(key) {
-  if (key !== 'r8n') return key;
-  const state = currentState() || 'SP';
-  return 'r8n_' + state + (state === 'SP' ? '' : '_' + ($('#av-cub-regime').value || 'normal'));
+  return key === 'r8n' ? 'r8n_SP' : key;
 }
 
 function el(tag, attrs, children) {
@@ -2998,9 +2854,7 @@ function readLocalBuildingClasses() {
 }
 
 function activeBuildingClasses() {
-  if (usesSaoPauloProfile()) return BUILDING_CLASS_TABLE;
-  const local = readLocalBuildingClasses();
-  return (local && local.length) ? local : DEFAULT_ALAGOAS_BUILDING_CLASSES;
+  return BUILDING_CLASS_TABLE;
 }
 
 function validateLocalBuildingCatalog() {
@@ -3050,19 +2904,9 @@ function createLocalBuildingClassRow(data) {
   return row;
 }
 
-function renderLocalBuildingCatalog(rows) {
-  const body = $('#tbl-local-building-classes tbody');
-  body.innerHTML = '';
-  const source = Array.isArray(rows) && rows.length ? rows : [{}];
-  source.forEach(item => body.appendChild(createLocalBuildingClassRow(item)));
+function renderLocalBuildingCatalog() {
   refreshBuildingClassSelects();
 }
-
-$('#btn-add-local-building-class').addEventListener('click', () => {
-  $('#tbl-local-building-classes tbody').appendChild(createLocalBuildingClassRow({}));
-  markDirty();
-});
-$('#tbl-local-building-classes').addEventListener('input', () => { refreshBuildingClassSelects(); recalculateAll(); });
 
 function createImprovementRow() {
   const tr = el('tr');
@@ -3100,10 +2944,10 @@ function createAccessoryRow() {
   const tr = el('tr');
   tr.appendChild(el('td', { class: 'ord' }));
   [
-    el('input', { type: 'text',   'data-campo': 'descricao' }),
-    el('input', { type: 'text',   'data-campo': 'unidade' }),
-    el('input', { type: 'number', 'data-campo': 'quantidade', step: '0.01', min: '0' }),
-    el('input', { type: 'number', 'data-campo': 'custo',      step: '0.01', min: '0' })
+    el('input', { type: 'text',   'data-campo': 'descricao',  placeholder: 'ex.: Muro perimetral / Piscina' }),
+    el('input', { type: 'text',   'data-campo': 'unidade',    placeholder: 'ex.: m, m², un' }),
+    el('input', { type: 'number', 'data-campo': 'quantidade', step: '0.01', min: '0', placeholder: 'ex.: 40.00' }),
+    el('input', { type: 'number', 'data-campo': 'custo',      step: '0.01', min: '0', placeholder: 'ex.: 250.00' })
   ].forEach(inp => tr.appendChild(el('td', {}, [inp])));
   tr.appendChild(el('td', { class: 'num' }, [el('div', { class: 'derived', 'data-calc': 'valor', text: '—' })]));
   const btnRem = el('button', { class: 'btn small ghost', type: 'button', text: 'Remover' });
@@ -3326,21 +3170,21 @@ function createComparableCard() {
   const iCodigo = el('input', { type: 'text', 'data-campo': 'codigo', placeholder: 'ex.: EL-01' });
   const sConsiderar = el('select', { 'data-campo': 'considerar' });
   ['Sim', 'Não'].forEach(o => sConsiderar.appendChild(el('option', { text: o })));
-  const iEndereco = el('input', { type: 'text', 'data-campo': 'endereco', placeholder: 'ex.: Rua Pref. Abdon Arroxelas, 310' });
+  const iEndereco = el('input', { type: 'text', 'data-campo': 'endereco', placeholder: 'ex.: Rua Fradique Coutinho, 920' });
   gid.appendChild(createComparableField('Código do Elemento', iCodigo));
   gid.appendChild(createComparableField('Considerar Elemento', sConsiderar));
   gid.appendChild(createComparableField('Endereço', iEndereco));
-  gid.appendChild(createComparableField('Bairro',   el('input', { type: 'text', 'data-campo': 'bairro', placeholder: 'ex.: Ponta Verde' })));
-  gid.appendChild(createComparableField('Cidade',   el('input', { type: 'text', 'data-campo': 'cidade', placeholder: 'ex.: Maceió' })));
-  gid.appendChild(createComparableField('UF',       el('input', { type: 'text', 'data-campo': 'uf', maxlength: '2', placeholder: 'AL' })));
-  gid.appendChild(createComparableField('Imobiliária', el('input', { type: 'text', 'data-campo': 'imobiliaria', placeholder: 'ex.: Márcio Rapôso Imóveis' })));
+  gid.appendChild(createComparableField('Bairro',   el('input', { type: 'text', 'data-campo': 'bairro', placeholder: 'ex.: Pinheiros' })));
+  gid.appendChild(createComparableField('Cidade',   el('input', { type: 'text', 'data-campo': 'cidade', placeholder: 'ex.: São Paulo' })));
+  gid.appendChild(createComparableField('UF',       el('input', { type: 'text', 'data-campo': 'uf', maxlength: '2', value: 'SP', placeholder: 'SP', readonly: 'readonly' })));
+  gid.appendChild(createComparableField('Imobiliária', el('input', { type: 'text', 'data-campo': 'imobiliaria', placeholder: 'ex.: Lopes Imóveis' })));
   gid.appendChild(createComparableField('Contato',     el('input', { type: 'text', 'data-campo': 'contato', placeholder: 'ex.: Corretor André' })));
-  gid.appendChild(createComparableField('Tel/Cel',     el('input', { type: 'text', 'data-campo': 'telefone', placeholder: 'ex.: (82) 99123-4567' })));
+  gid.appendChild(createComparableField('Tel/Cel',     el('input', { type: 'text', 'data-campo': 'telefone', placeholder: 'ex.: (11) 99123-4567' })));
   gid.appendChild(createComparableField('URL da fonte', el('input', { type: 'url', 'data-campo': 'sourceUrl', placeholder: 'https://www.zapimoveis.com.br/...' }), 'span2'));
-  gid.appendChild(createComparableField('ID do anúncio / fonte', el('input', { type: 'text', 'data-campo': 'sourceId', placeholder: 'ex.: ZAP-9841' })));
+  gid.appendChild(createComparableField('ID do anúncio / fonte', el('input', { type: 'text', 'data-campo': 'sourceId', placeholder: 'ex.: ZAP-SP-9841' })));
   gid.appendChild(createComparableField('Capturado em', el('input', { type: 'datetime-local', 'data-campo': 'capturedAt', value: new Date().toISOString().slice(0, 16) })));
-  gid.appendChild(createComparableField('Latitude', el('input', { type: 'number', step: 'any', min: '-90', max: '90', 'data-campo': 'latitude', placeholder: 'ex.: -9.6550' })));
-  gid.appendChild(createComparableField('Longitude', el('input', { type: 'number', step: 'any', min: '-180', max: '180', 'data-campo': 'longitude', placeholder: 'ex.: -35.7020' })));
+  gid.appendChild(createComparableField('Latitude', el('input', { type: 'number', step: 'any', min: '-90', max: '90', 'data-campo': 'latitude', placeholder: 'ex.: -23.5625' })));
+  gid.appendChild(createComparableField('Longitude', el('input', { type: 'number', step: 'any', min: '-180', max: '180', 'data-campo': 'longitude', placeholder: 'ex.: -46.6905' })));
   gid.appendChild(createComparableField('Justificativa de inclusão', el('input', { type: 'text', 'data-campo': 'inclusionReason', value: 'Elemento contemporâneo com características semelhantes no mesmo mercado.', placeholder: 'ex.: Terreno contemporâneo no mesmo bairro com frente similar' }), 'span2'));
   gid.appendChild(createComparableField('Observações da fonte', el('textarea', { rows: '2', 'data-campo': 'sourceNotes', placeholder: 'Observações relevantes sobre a oferta...' }), 'span2'));
   const sUso = el('select', { 'data-campo': 'uso' });
@@ -3979,7 +3823,7 @@ $('#il-arquivo').addEventListener('change', ev => {
    TABELA DE ÍNDICES — persistência, edição, import/export
    ================================================================ */
 
-const INDEX_STORAGE_KEY = 'aval_imoveis_indices_v1';
+const INDEX_STORAGE_KEY = 'aval_imoveis_indices_sp_v2';
 const INDEX_COLUMNS = [
   { key: 'r8n',  header: 'R-8N' },
   { key: 'igpm', header: 'IGP-M FGV' },
@@ -3987,7 +3831,7 @@ const INDEX_COLUMNS = [
   { key: 'ipca', header: 'IPCA - IBGE' }
 ];
 
-const SEED_INDEX_DATA = {"2023-01":{"r8n":2508.36,"r8n_AL":2508.36,"r8n_AL_normal":2508.36,"r8n_AL_desonerado":2372.91,"r8n_SP":2163.88,"igpm":1097.6,"ipc":1053.7,"ipca":6466.1},"2023-02":{"r8n":2518.4,"r8n_AL":2518.4,"r8n_AL_normal":2518.4,"r8n_AL_desonerado":2382.41,"r8n_SP":2171.45,"igpm":1100.9,"ipc":1057.1,"ipca":6490.6},"2023-03":{"r8n":2528.47,"r8n_AL":2528.47,"r8n_AL_normal":2528.47,"r8n_AL_desonerado":2391.93,"r8n_SP":2179.05,"igpm":1104.2,"ipc":1060.4,"ipca":6515.3},"2023-04":{"r8n":2538.58,"r8n_AL":2538.58,"r8n_AL_normal":2538.58,"r8n_AL_desonerado":2401.5,"r8n_SP":2186.68,"igpm":1107.5,"ipc":1063.8,"ipca":6540},"2023-05":{"r8n":2548.74,"r8n_AL":2548.74,"r8n_AL_normal":2548.74,"r8n_AL_desonerado":2411.11,"r8n_SP":2194.33,"igpm":1110.8,"ipc":1067.2,"ipca":6564.9},"2023-06":{"r8n":2558.93,"r8n_AL":2558.93,"r8n_AL_normal":2558.93,"r8n_AL_desonerado":2420.75,"r8n_SP":2202.01,"igpm":1114.1,"ipc":1070.7,"ipca":6589.8},"2023-07":{"r8n":2569.17,"r8n_AL":2569.17,"r8n_AL_normal":2569.17,"r8n_AL_desonerado":2430.43,"r8n_SP":2209.72,"igpm":1117.5,"ipc":1074.1,"ipca":6614.9},"2023-08":{"r8n":2579.45,"r8n_AL":2579.45,"r8n_AL_normal":2579.45,"r8n_AL_desonerado":2440.16,"r8n_SP":2217.46,"igpm":1120.8,"ipc":1077.5,"ipca":6640},"2023-09":{"r8n":2589.76,"r8n_AL":2589.76,"r8n_AL_normal":2589.76,"r8n_AL_desonerado":2449.91,"r8n_SP":2225.22,"igpm":1124.2,"ipc":1081,"ipca":6665.3},"2023-10":{"r8n":2600.12,"r8n_AL":2600.12,"r8n_AL_normal":2600.12,"r8n_AL_desonerado":2459.71,"r8n_SP":2233,"igpm":1127.6,"ipc":1084.4,"ipca":6690.6},"2023-11":{"r8n":2610.52,"r8n_AL":2610.52,"r8n_AL_normal":2610.52,"r8n_AL_desonerado":2469.55,"r8n_SP":2240.82,"igpm":1130.9,"ipc":1087.9,"ipca":6716},"2023-12":{"r8n":2620.96,"r8n_AL":2620.96,"r8n_AL_normal":2620.96,"r8n_AL_desonerado":2479.43,"r8n_SP":2248.66,"igpm":1134.3,"ipc":1091.4,"ipca":6741.5},"2024-01":{"r8n":2631.45,"r8n_AL":2631.45,"r8n_AL_normal":2631.45,"r8n_AL_desonerado":2489.35,"r8n_SP":2256.53,"igpm":1137.7,"ipc":1094.9,"ipca":6767.1},"2024-02":{"r8n":2641.97,"r8n_AL":2641.97,"r8n_AL_normal":2641.97,"r8n_AL_desonerado":2499.3,"r8n_SP":2264.43,"igpm":1141.1,"ipc":1098.4,"ipca":6792.9},"2024-03":{"r8n":2652.54,"r8n_AL":2652.54,"r8n_AL_normal":2652.54,"r8n_AL_desonerado":2509.3,"r8n_SP":2272.36,"igpm":1144.6,"ipc":1101.9,"ipca":6818.7},"2024-04":{"r8n":2663.15,"r8n_AL":2663.15,"r8n_AL_normal":2663.15,"r8n_AL_desonerado":2519.34,"r8n_SP":2280.31,"igpm":1148,"ipc":1105.4,"ipca":6844.6},"2024-05":{"r8n":2673.8,"r8n_AL":2673.8,"r8n_AL_normal":2673.8,"r8n_AL_desonerado":2529.41,"r8n_SP":2288.29,"igpm":1151.4,"ipc":1109,"ipca":6870.6},"2024-06":{"r8n":2684.5,"r8n_AL":2684.5,"r8n_AL_normal":2684.5,"r8n_AL_desonerado":2539.54,"r8n_SP":2296.3,"igpm":1154.9,"ipc":1112.5,"ipca":6896.7},"2024-07":{"r8n":2695.24,"r8n_AL":2695.24,"r8n_AL_normal":2695.24,"r8n_AL_desonerado":2549.7,"r8n_SP":2304.34,"igpm":1158.4,"ipc":1116.1,"ipca":6922.9},"2024-08":{"r8n":2706.02,"r8n_AL":2706.02,"r8n_AL_normal":2706.02,"r8n_AL_desonerado":2559.89,"r8n_SP":2312.4,"igpm":1161.8,"ipc":1119.6,"ipca":6949.2},"2024-09":{"r8n":2716.84,"r8n_AL":2716.84,"r8n_AL_normal":2716.84,"r8n_AL_desonerado":2570.13,"r8n_SP":2320.5,"igpm":1165.3,"ipc":1123.2,"ipca":6975.6},"2024-10":{"r8n":2727.71,"r8n_AL":2727.71,"r8n_AL_normal":2727.71,"r8n_AL_desonerado":2580.41,"r8n_SP":2328.62,"igpm":1168.8,"ipc":1126.8,"ipca":7002.1},"2024-11":{"r8n":2738.62,"r8n_AL":2738.62,"r8n_AL_normal":2738.62,"r8n_AL_desonerado":2590.73,"r8n_SP":2336.77,"igpm":1172.3,"ipc":1130.4,"ipca":7028.7},"2024-12":{"r8n":2749.58,"r8n_AL":2749.58,"r8n_AL_normal":2749.58,"r8n_AL_desonerado":2601.1,"r8n_SP":2344.95,"igpm":1175.8,"ipc":1134,"ipca":7055.4},"2025-01":{"r8n":2760.57,"r8n_AL":2760.57,"r8n_AL_normal":2760.57,"r8n_AL_desonerado":2611.5,"r8n_SP":2353.15,"igpm":1179.4,"ipc":1137.7,"ipca":7082.3},"2025-02":{"r8n":2771.62,"r8n_AL":2771.62,"r8n_AL_normal":2771.62,"r8n_AL_desonerado":2621.95,"r8n_SP":2361.39,"igpm":1182.9,"ipc":1141.3,"ipca":7109.2},"2025-03":{"r8n":2782.7,"r8n_AL":2782.7,"r8n_AL_normal":2782.7,"r8n_AL_desonerado":2632.43,"r8n_SP":2369.65,"igpm":1186.5,"ipc":1145,"ipca":7136.2},"2025-04":{"r8n":2793.83,"r8n_AL":2793.83,"r8n_AL_normal":2793.83,"r8n_AL_desonerado":2642.96,"r8n_SP":2377.95,"igpm":1190,"ipc":1148.6,"ipca":7163.3},"2025-05":{"r8n":2805.01,"r8n_AL":2805.01,"r8n_AL_normal":2805.01,"r8n_AL_desonerado":2653.54,"r8n_SP":2386.27,"igpm":1193.6,"ipc":1152.3,"ipca":7190.5},"2025-06":{"r8n":2816.23,"r8n_AL":2816.23,"r8n_AL_normal":2816.23,"r8n_AL_desonerado":2664.15,"r8n_SP":2394.62,"igpm":1197.2,"ipc":1156,"ipca":7217.8},"2025-07":{"r8n":2827.49,"r8n_AL":2827.49,"r8n_AL_normal":2827.49,"r8n_AL_desonerado":2674.81,"r8n_SP":2403,"igpm":1200.8,"ipc":1159.7,"ipca":7245.3},"2025-08":{"r8n":2838.8,"r8n_AL":2838.8,"r8n_AL_normal":2838.8,"r8n_AL_desonerado":2685.5,"r8n_SP":2411.41,"igpm":1204.4,"ipc":1163.4,"ipca":7272.8},"2025-09":{"r8n":2850.16,"r8n_AL":2850.16,"r8n_AL_normal":2850.16,"r8n_AL_desonerado":2696.25,"r8n_SP":2419.85,"igpm":1208,"ipc":1167.1,"ipca":7300.4},"2025-10":{"r8n":2861.56,"r8n_AL":2861.56,"r8n_AL_normal":2861.56,"r8n_AL_desonerado":2707.04,"r8n_SP":2428.32,"igpm":1211.6,"ipc":1170.8,"ipca":7328.2},"2025-11":{"r8n":2873.01,"r8n_AL":2873.01,"r8n_AL_normal":2873.01,"r8n_AL_desonerado":2717.87,"r8n_SP":2436.82,"igpm":1215.2,"ipc":1174.6,"ipca":7356},"2025-12":{"r8n":2884.5,"r8n_AL":2884.5,"r8n_AL_normal":2884.5,"r8n_AL_desonerado":2728.74,"r8n_SP":2445.35,"igpm":1218.9,"ipc":1178.4,"ipca":7384},"2026-01":{"r8n":2896.04,"r8n_AL":2896.04,"r8n_AL_normal":2896.04,"r8n_AL_desonerado":2739.65,"r8n_SP":2453.91,"igpm":1222.5,"ipc":1182.1,"ipca":7412},"2026-02":{"r8n":2907.62,"r8n_AL":2907.62,"r8n_AL_normal":2907.62,"r8n_AL_desonerado":2750.61,"r8n_SP":2462.5,"igpm":1226.2,"ipc":1185.9,"ipca":7440.2},"2026-03":{"r8n":2919.25,"r8n_AL":2919.25,"r8n_AL_normal":2919.25,"r8n_AL_desonerado":2761.61,"r8n_SP":2471.12,"igpm":1229.9,"ipc":1189.7,"ipca":7468.5},"2026-04":{"r8n":2930.93,"r8n_AL":2930.93,"r8n_AL_normal":2930.93,"r8n_AL_desonerado":2772.66,"r8n_SP":2479.77,"igpm":1233.6,"ipc":1193.5,"ipca":7496.9},"2026-05":{"r8n":2942.65,"r8n_AL":2942.65,"r8n_AL_normal":2942.65,"r8n_AL_desonerado":2783.75,"r8n_SP":2488.45,"igpm":1237.3,"ipc":1197.3,"ipca":7525.4},"2026-06":{"r8n":2954.42,"r8n_AL":2954.42,"r8n_AL_normal":2954.42,"r8n_AL_desonerado":2794.88,"r8n_SP":2497.16,"igpm":1241,"ipc":1201.2,"ipca":7553.9},"2026-07":{"r8n":2966.24,"r8n_AL":2966.24,"r8n_AL_normal":2966.24,"r8n_AL_desonerado":2806.06,"r8n_SP":2505.9,"igpm":1244.7,"ipc":1205,"ipca":7582.7},"2026-08":{"r8n":2978.1,"r8n_AL":2978.1,"r8n_AL_normal":2978.1,"r8n_AL_desonerado":2817.28,"r8n_SP":2514.67,"igpm":1248.4,"ipc":1208.9,"ipca":7611.5},"2026-09":{"r8n":2990.02,"r8n_AL":2990.02,"r8n_AL_normal":2990.02,"r8n_AL_desonerado":2828.56,"r8n_SP":2523.47,"igpm":1252.2,"ipc":1212.7,"ipca":7640.4},"2026-10":{"r8n":3001.98,"r8n_AL":3001.98,"r8n_AL_normal":3001.98,"r8n_AL_desonerado":2839.87,"r8n_SP":2532.3,"igpm":1255.9,"ipc":1216.6,"ipca":7669.4},"2026-11":{"r8n":3013.98,"r8n_AL":3013.98,"r8n_AL_normal":3013.98,"r8n_AL_desonerado":2851.23,"r8n_SP":2541.16,"igpm":1259.7,"ipc":1220.5,"ipca":7698.6},"2026-12":{"r8n":3026.04,"r8n_AL":3026.04,"r8n_AL_normal":3026.04,"r8n_AL_desonerado":2862.63,"r8n_SP":2550.06,"igpm":1263.5,"ipc":1224.4,"ipca":7727.8}};
+const SEED_INDEX_DATA = {"2023-01":{"r8n":2163.88,"r8n_SP":2163.88,"igpm":1097.6,"ipc":1053.7,"ipca":6466.1},"2023-02":{"r8n":2171.45,"r8n_SP":2171.45,"igpm":1100.9,"ipc":1057.1,"ipca":6490.6},"2023-03":{"r8n":2179.05,"r8n_SP":2179.05,"igpm":1104.2,"ipc":1060.4,"ipca":6515.3},"2023-04":{"r8n":2186.68,"r8n_SP":2186.68,"igpm":1107.5,"ipc":1063.8,"ipca":6540},"2023-05":{"r8n":2194.33,"r8n_SP":2194.33,"igpm":1110.8,"ipc":1067.2,"ipca":6564.9},"2023-06":{"r8n":2202.01,"r8n_SP":2202.01,"igpm":1114.1,"ipc":1070.7,"ipca":6589.8},"2023-07":{"r8n":2209.72,"r8n_SP":2209.72,"igpm":1117.5,"ipc":1074.1,"ipca":6614.9},"2023-08":{"r8n":2217.46,"r8n_SP":2217.46,"igpm":1120.8,"ipc":1077.5,"ipca":6640},"2023-09":{"r8n":2225.22,"r8n_SP":2225.22,"igpm":1124.2,"ipc":1081,"ipca":6665.3},"2023-10":{"r8n":2233,"r8n_SP":2233,"igpm":1127.6,"ipc":1084.4,"ipca":6690.6},"2023-11":{"r8n":2240.82,"r8n_SP":2240.82,"igpm":1130.9,"ipc":1087.9,"ipca":6716},"2023-12":{"r8n":2248.66,"r8n_SP":2248.66,"igpm":1134.3,"ipc":1091.4,"ipca":6741.5},"2024-01":{"r8n":2256.53,"r8n_SP":2256.53,"igpm":1137.7,"ipc":1094.9,"ipca":6767.1},"2024-02":{"r8n":2264.43,"r8n_SP":2264.43,"igpm":1141.1,"ipc":1098.4,"ipca":6792.9},"2024-03":{"r8n":2272.36,"r8n_SP":2272.36,"igpm":1144.6,"ipc":1101.9,"ipca":6818.7},"2024-04":{"r8n":2280.31,"r8n_SP":2280.31,"igpm":1148,"ipc":1105.4,"ipca":6844.6},"2024-05":{"r8n":2288.29,"r8n_SP":2288.29,"igpm":1151.4,"ipc":1109,"ipca":6870.6},"2024-06":{"r8n":2296.3,"r8n_SP":2296.3,"igpm":1154.9,"ipc":1112.5,"ipca":6896.7},"2024-07":{"r8n":2304.34,"r8n_SP":2304.34,"igpm":1158.4,"ipc":1116.1,"ipca":6922.9},"2024-08":{"r8n":2312.4,"r8n_SP":2312.4,"igpm":1161.8,"ipc":1119.6,"ipca":6949.2},"2024-09":{"r8n":2320.5,"r8n_SP":2320.5,"igpm":1165.3,"ipc":1123.2,"ipca":6975.6},"2024-10":{"r8n":2328.62,"r8n_SP":2328.62,"igpm":1168.8,"ipc":1126.8,"ipca":7002.1},"2024-11":{"r8n":2336.77,"r8n_SP":2336.77,"igpm":1172.3,"ipc":1130.4,"ipca":7028.7},"2024-12":{"r8n":2344.95,"r8n_SP":2344.95,"igpm":1175.8,"ipc":1134,"ipca":7055.4},"2025-01":{"r8n":2353.15,"r8n_SP":2353.15,"igpm":1179.4,"ipc":1137.7,"ipca":7082.3},"2025-02":{"r8n":2361.39,"r8n_SP":2361.39,"igpm":1182.9,"ipc":1141.3,"ipca":7109.2},"2025-03":{"r8n":2369.65,"r8n_SP":2369.65,"igpm":1186.5,"ipc":1145,"ipca":7136.2},"2025-04":{"r8n":2377.95,"r8n_SP":2377.95,"igpm":1190,"ipc":1148.6,"ipca":7163.3},"2025-05":{"r8n":2386.27,"r8n_SP":2386.27,"igpm":1193.6,"ipc":1152.3,"ipca":7190.5},"2025-06":{"r8n":2394.62,"r8n_SP":2394.62,"igpm":1197.2,"ipc":1156,"ipca":7217.8},"2025-07":{"r8n":2403,"r8n_SP":2403,"igpm":1200.8,"ipc":1159.7,"ipca":7245.3},"2025-08":{"r8n":2411.41,"r8n_SP":2411.41,"igpm":1204.4,"ipc":1163.4,"ipca":7272.8},"2025-09":{"r8n":2419.85,"r8n_SP":2419.85,"igpm":1208,"ipc":1167.1,"ipca":7300.4},"2025-10":{"r8n":2428.32,"r8n_SP":2428.32,"igpm":1211.6,"ipc":1170.8,"ipca":7328.2},"2025-11":{"r8n":2436.82,"r8n_SP":2436.82,"igpm":1215.2,"ipc":1174.6,"ipca":7356},"2025-12":{"r8n":2445.35,"r8n_SP":2445.35,"igpm":1218.9,"ipc":1178.4,"ipca":7384},"2026-01":{"r8n":2453.91,"r8n_SP":2453.91,"igpm":1222.5,"ipc":1182.1,"ipca":7412},"2026-02":{"r8n":2462.5,"r8n_SP":2462.5,"igpm":1226.2,"ipc":1185.9,"ipca":7440.2},"2026-03":{"r8n":2471.12,"r8n_SP":2471.12,"igpm":1229.9,"ipc":1189.7,"ipca":7468.5},"2026-04":{"r8n":2479.77,"r8n_SP":2479.77,"igpm":1233.6,"ipc":1193.5,"ipca":7496.9},"2026-05":{"r8n":2488.45,"r8n_SP":2488.45,"igpm":1237.3,"ipc":1197.3,"ipca":7525.4},"2026-06":{"r8n":2497.16,"r8n_SP":2497.16,"igpm":1241,"ipc":1201.2,"ipca":7553.9},"2026-07":{"r8n":2505.9,"r8n_SP":2505.9,"igpm":1244.7,"ipc":1205,"ipca":7582.7},"2026-08":{"r8n":2514.67,"r8n_SP":2514.67,"igpm":1248.4,"ipc":1208.9,"ipca":7611.5},"2026-09":{"r8n":2523.47,"r8n_SP":2523.47,"igpm":1252.2,"ipc":1212.7,"ipca":7640.4},"2026-10":{"r8n":2532.3,"r8n_SP":2532.3,"igpm":1255.9,"ipc":1216.6,"ipca":7669.4},"2026-11":{"r8n":2541.16,"r8n_SP":2541.16,"igpm":1259.7,"ipc":1220.5,"ipca":7698.6},"2026-12":{"r8n":2550.06,"r8n_SP":2550.06,"igpm":1263.5,"ipc":1224.4,"ipca":7727.8}};
 
 let INDEX_DATA = {};   // { 'AAAA-MM': { r8n, igpm, ipc, ipca } — número ou null (N/D) }
 
@@ -4342,7 +4186,7 @@ function sanitizeSample(itens) {
 }
 
 function isSanitizationEnabled() {
-  return usesSaoPauloProfile() || $('#av-sanitization-apply').value === 'Sim';
+  return true;
 }
 
 /* ================================================================
@@ -5048,7 +4892,7 @@ function calculateAll() {
 
   return {
     av, r8n, erros, avisos, benf, acess, els, restricao,
-    saneamento: { aplicado: isSanitizationEnabled(), justificativa: fieldValue('av-sanitization-justification'), rodadas, convergiu, mediaFinal, amostraFinal, tamanhoAmostra: amostra.length },
+    saneamento: { aplicado: true, justificativa: 'Saneamento ±30% conforme item 10.6 da Norma IBAPE/SP 2011', rodadas, convergiu, mediaFinal, amostraFinal, tamanhoAmostra: amostra.length },
     precisao, pearson, valores, graus,
     avParams: { pe, cepAv, cefAv, esqAv, fatTopoAv, fatConsAv, favAv, fatRegAv, baseAv, baseAvTip }
   };
@@ -7782,32 +7626,24 @@ function renderExpropriationReport(c, D) {
 /* ---------- Tooltip flutuante ---------- */
 
 const FIELD_HELP = {
-  'tbl-bld-padrao': 'Nome da tipologia construtiva local em Alagoas (ex.: Casa Padrão Médio, Apartamento Normal, Galpão).',
-  'tbl-bld-min': 'Multiplicador mínimo sobre o CUB estadual (Sinduscon-AL) para padrão econômico.',
-  'tbl-bld-med': 'Multiplicador médio usual de mercado sobre o CUB do Sinduscon-AL.',
-  'tbl-bld-max': 'Multiplicador superior para acabamento fino sobre o CUB do Sinduscon-AL.',
-  'tbl-bld-ic': 'Expectativa de vida útil total da edificação em anos conforme a NBR 12721 / IBAPE (ex: 60 anos para alvenaria).',
-  'tbl-bld-r': 'Fator de valor residual da demolição/sucata ao fim da vida útil, usualmente entre 0,10 e 0,20 (10% a 20%).',
   'th-desc': 'Identificação clara da benfeitoria ou acessório (ex.: Casa principal, Edícula, Piscina, Muro).',
   'th-area': 'Área real construída em metros quadrados, conforme medição na vistoria ou planta aprovada.',
   'th-idade': 'Idade aparente estimada na vistoria técnica, considerando padrão e reformas realizadas.',
-  'th-classe': 'Padrão construtivo adotado como base de custo unitário (CUB/m² Sinduscon-AL ou catálogo local).',
-  'th-intervalo': 'Faixa de acabamento da benfeitoria (Mínimo, Médio ou Máximo).',
-  'th-estado': 'Estado de conservação segundo o critério Ross-Heidecke (a: Novo a h: Sem valor).',
-  'th-val-padrao': 'Custo unitário de reprodução novo (R$/m²) calculado sobre o R-8N.',
-  'th-obs': 'Depreciação física percentual calculada pela consagrada fórmula de Ross-Heidecke.',
-  'th-val-const': 'Valor atual depreciado da benfeitoria: Área × Custo Unitário × (1 − Depreciação).',
+  'th-classe': 'Padrão construtivo IBAPE/SP adotado como base de custo unitário sobre o R-8N do SindusCon-SP.',
+  'th-intervalo': 'Faixa de acabamento da benfeitoria (Mínimo, Médio ou Máximo) conforme tabela IBAPE/SP.',
+  'th-estado': 'Estado de conservação segundo o critério Ross-Heidecke (a: Nova a i: Sem valor comercial).',
+  'th-val-padrao': 'Custo unitário de reprodução novo (R$/m²) calculado sobre o R-8N do SindusCon-SP.',
+  'th-obs': 'Coeficiente de depreciação física calculado pela fórmula de Ross-Heidecke.',
+  'th-val-const': 'Valor atual depreciado da benfeitoria: Área × Valor Padrão × Obsoletismo × R-8N.',
   'th-qtd': 'Quantidade física medida do acessório na unidade indicada (ex.: metros de muro, m² de piscina).',
   'th-unid': 'Unidade de medida adotada (m, m², un, conj).',
   'th-custo-un': 'Custo de reprodução unitário do acessório em Reais (R$).',
   'th-total': 'Valor patrimonial total do acessório (Quantidade × Custo Unitário).',
   'th-mes': 'Mês e ano da série histórica dos índices econômicos da construção civil.',
-  'th-r8n': 'Custo Unitário Básico padrão normal publicado pelo Sinduscon-AL / FIEA.',
+  'th-r8n': 'Custo Unitário Básico (R-8N) padrão normal publicado mensalmente pelo SindusCon-SP.',
   'th-igpm': 'Índice Geral de Preços do Mercado publicado pela FGV.',
-  'th-ipc': 'Índice de Preços ao Consumidor apurado pela FIPE.',
+  'th-ipc': 'Índice de Preços ao Consumidor apurado pela FIPE (São Paulo).',
   'th-ipca': 'Índice Nacional de Preços ao Consumidor Amplo oficial do IBGE.',
-
-  'av-uf': 'Seleciona o perfil metodológico e a origem estadual do R-8N. Tabelas regionais só podem ser usadas dentro de sua abrangência declarada.',
   'aval-titulo': 'Nome interno usado para identificar o trabalho ao salvar e reabrir a avaliação.',
   'av-finalidade': 'Uso pretendido do laudo, por exemplo: garantia, desapropriação, inventário, venda ou decisão judicial.',
   'av-objetivo': 'Grandeza que se deseja determinar, normalmente o valor de mercado ou o valor de indenização na data de referência.',
@@ -7820,49 +7656,40 @@ const FIELD_HELP = {
   'pro-art-rrt': 'Identificador do documento de responsabilidade técnica ou do selo aplicável ao tipo de trabalho e à habilitação do signatário.',
   'regional-study-title': 'Estudo que fundamenta os fatores locais. A NBR exige compatibilidade territorial, temporal e com o campo de aplicação.',
   'regional-study-valid-until': 'Prazo de validade declarado pelo estudo. Na ausência, o responsável deve justificar a contemporaneidade dos fatores.',
-  'av-cub-regime': 'Escolha a série do CUB publicada para o mês: normal ou desonerada. As duas séries são armazenadas separadamente e nunca se substituem.',
-  'av-cub-source-url': 'Link oficial do Sinduscon/FIEA ou da fonte estadual que comprova o valor e o regime do CUB adotado na data-base.',
-  'av-sanitization-apply': 'Fora de São Paulo, o intervalo de ±30% não é presumido. Ative somente quando houver fundamento técnico local expressamente registrado.',
-  'av-sanitization-justification': 'Identifique o estudo, teste ou razão técnica que sustenta a adoção do saneamento de ±30% no mercado analisado.',
-  'local-building-source': 'Fonte verificável dos multiplicadores locais do R-8N, vidas úteis e valores residuais. A tabela paulista não é reutilizada em Alagoas.',
-  'local-building-justification': 'Explique autoria, data-base, tipologias abrangidas e por que o catálogo representa as construções avaliadas.',
+  /* Perfil exclusivo SP — CUB SindusCon-SP e saneamento ±30% IBAPE/SP 2011 */
   'av-area': 'Área real do terreno conforme a documentação adotada. Não substitua pela área equivalente ambiental.',
   'av-frente1': 'Testada principal usada com a área para obter a profundidade equivalente.',
   'av-if1': 'Índice fiscal ou valor locacional da testada principal, obtido de fonte municipal identificada.',
-  'av-zona': 'Zona homogênea do estudo IBAPE/SP. Disponível somente no perfil São Paulo.',
+  'av-zona': 'Zona homogênea de uso e padrão conforme a Norma IBAPE/SP 2011 (1ª a 11ª Zona), definindo profundidade padrão, frente de referência e esquina.',
   'av-indice-atualizacao': 'Índice usado para transportar os preços das amostras até a data-base da avaliação.',
   'av-indice': 'Base locacional usada na transposição entre cada amostra e o avaliando.',
   'av-abunahman': 'Fator empírico de área da literatura de Sérgio Abunahman. Use somente quando representar o mercado e documente a validação.',
-  'av-restr-ativa': 'Ativa a Área Equivalente da CAJUFA/2019. Este preset é específico do perfil São Paulo.',
+  'av-restr-ativa': 'Ativa o cálculo de Área Equivalente para restrição ambiental (APP, área de proteção, etc.) conforme CAJUFA/2019, item 6.1.',
   'grau-item1': 'Seleção do responsável conforme o nível efetivamente atingido na caracterização do avaliando; não é inferido apenas pelos campos preenchidos.',
   'desap-paradigma': 'Informe se a avaliação-base representa diretamente o imóvel expropriado ou uma situação paradigma a ser re-homogeneizada.',
   'desap-area': 'Área efetivamente atingida pela desapropriação, sem somar automaticamente encravadas ou remanescentes.',
   'desap-analisar-rem': 'Ativa o critério antes e depois para apurar eventual desvalorização dos remanescentes.',
   'anexo-sel': 'Seleciona a peça técnica independente que será copiada ou impressa.',
-  'indices-arquivo': 'CSV mensal usado para importar R-8N da UF e índices econômicos. A avaliação salva também leva consigo os meses usados.'
+  'indices-arquivo': 'CSV mensal usado para importar R-8N (SindusCon-SP) e índices econômicos (IGP-M, IPC-FIPE, IPCA). A avaliação salva também leva consigo os meses usados.'
 };
 
 function inferFieldHelp(label, control) {
   const text = label.replace(/\s+/g, ' ').trim().replace(/\s*\?$/, '');
-  if (/PADRÃO LOCAL|Tipologia/i.test(text)) return 'Nome da tipologia construtiva local em Alagoas (ex.: Casa Padrão Médio, Apartamento Normal, Galpão).';
-  if (/R-8N MÍN/i.test(text)) return 'Multiplicador mínimo sobre o CUB estadual (Sinduscon-AL) para padrão econômico desta tipologia.';
-  if (/R-8N MÉD/i.test(text)) return 'Multiplicador médio usual de mercado sobre o CUB do Sinduscon-AL.';
-  if (/R-8N MÁX/i.test(text)) return 'Multiplicador superior para acabamento refinado sobre o CUB do Sinduscon-AL.';
-  if (/VIDA ÚTIL/i.test(text)) return 'Expectativa de vida útil total da edificação em anos conforme NBR 12721 / IBAPE (ex: 60 anos para alvenaria).';
+  if (/VIDA ÚTIL/i.test(text)) return 'Expectativa de vida útil total da edificação em anos conforme NBR 12721 / IBAPE/SP (ex.: 60 a 70 anos para alvenaria).';
   if (/RESIDUAL/i.test(text)) return 'Fator de valor residual da demolição/sucata ao fim da vida útil, usualmente entre 0,10 e 0,20 (10% a 20%).';
   if (/ÁREA CONSTR/i.test(text)) return 'Área real construída da benfeitoria em metros quadrados, conforme vistoria ou projeto aprovado.';
   if (/IDADE/i.test(text)) return 'Idade aparente estimada na vistoria técnica, considerando padrão e histórico de manutenção.';
-  if (/CLASSIFICAÇÃO/i.test(text)) return 'Padrão construtivo adotado como base de custo unitário (CUB/m² Sinduscon-AL ou catálogo local).';
-  if (/INTERVALO/i.test(text)) return 'Faixa de custo dentro da classificação (Mínimo, Médio ou Máximo), conforme nível de acabamento.';
-  if (/ESTADO DE CONSERVAÇÃO/i.test(text)) return 'Classificação do estado físico segundo o critério Ross-Heidecke (a: Novo a h: Sem valor).';
-  if (/VALOR PADRÃO/i.test(text)) return 'Custo unitário básico de reprodução novo (R$/m²) calculado sobre o R-8N do Sinduscon-AL.';
+  if (/CLASSIFICAÇÃO/i.test(text)) return 'Padrão construtivo IBAPE/SP adotado como base de custo unitário sobre o R-8N do SindusCon-SP.';
+  if (/INTERVALO/i.test(text)) return 'Faixa de custo dentro da classificação IBAPE/SP (Mínimo, Médio ou Máximo), conforme nível de acabamento.';
+  if (/ESTADO DE CONSERVAÇÃO/i.test(text)) return 'Classificação do estado físico segundo o critério Ross-Heidecke (a: Nova a i: Sem valor comercial).';
+  if (/VALOR PADRÃO/i.test(text)) return 'Multiplicador de custo unitário novo sobre o R-8N do SindusCon-SP conforme tabela IBAPE/SP.';
   if (/OBSOLETISMO/i.test(text)) return 'Coeficiente de depreciação física e funcional calculado pela fórmula de Ross-Heidecke.';
-  if (/VALOR CONSTRUÇÃO/i.test(text)) return 'Valor atual depreciado da benfeitoria: Área × Custo Unitário × (1 − Depreciação).';
+  if (/VALOR.*CONSTRUÇÃO/i.test(text)) return 'Valor atual depreciado da benfeitoria: Área × Valor Padrão × Obsoletismo × R-8N.';
   if (/QUANTIDADE/i.test(text)) return 'Quantidade física medida do acessório na unidade indicada (ex.: metros de muro, m² de deck/piscina).';
   if (/UNIDADE/i.test(text)) return 'Unidade de medida adotada (m, m², un, vb, etc.).';
   if (/CUSTO UNITÁRIO/i.test(text)) return 'Custo de reprodução unitário do acessório em Reais (R$).';
   if (/TOTAL/i.test(text)) return 'Valor patrimonial total apurado para o item (Quantidade × Custo Unitário).';
-  if (/R-8N/i.test(text)) return 'Custo Unitário Básico padrão normal da construção civil publicado pelo Sinduscon-AL / FIEA.';
+  if (/R-8N/i.test(text)) return 'Custo Unitário Básico (R-8N) padrão normal da construção civil publicado pelo SindusCon-SP.';
   if (/IGP-M/i.test(text)) return 'Índice Geral de Preços do Mercado publicado mensalmente pela FGV.';
   if (/IPC/i.test(text)) return 'Índice de Preços ao Consumidor apurado pela FIPE.';
   if (/IPCA/i.test(text)) return 'Índice Nacional de Preços ao Consumidor Amplo oficial do IBGE.';
@@ -8197,7 +8024,7 @@ function enhanceAllSelects(root) {
 function enhanceFormGuidance(root) {
   /* Labels normais de formulário */
   $$('label', root || document).forEach(label => {
-    if (label.querySelector('.help-trigger')) return;
+    if (label.classList.contains('btn') || label.querySelector('.help-trigger')) return;
     const id = label.getAttribute('for');
     const control = id ? document.getElementById(id) : label.closest('.field') && label.closest('.field').querySelector('input, select, textarea');
     const cleanLabel = label.textContent.trim();
@@ -8257,7 +8084,7 @@ const SUBJECT_FIELD_IDS = ['av-endereco', 'av-bairro', 'av-cidade', 'av-uf', 'av
   'av-matricula', 'av-cartorio', 'av-documentos', 'av-pressupostos',
   'pro-nome', 'pro-titulo', 'pro-conselho', 'pro-registro', 'pro-art-rrt', 'pro-empresa', 'pro-cnpj', 'pro-email', 'pro-telefone',
   'regional-study-title', 'regional-study-entity', 'regional-study-area', 'regional-study-date', 'regional-study-valid-until', 'regional-study-url',
-  'av-cub-regime', 'av-cub-source-url', 'av-sanitization-apply', 'av-sanitization-justification',
+  /* SP-only */
   'local-building-source', 'local-building-justification',
   'av-setor', 'av-quadra', 'av-zoneamento', 'av-ca', 'av-to', 'av-zona', 'av-indice-atualizacao', 'av-fator-regional',
   'av-latitude', 'av-longitude',
@@ -8825,7 +8652,7 @@ function renderPendenciasSidebar(porPasso, currentActiveStep) {
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
           Aguardando dados
         </div>
-        <p style="margin:0 0 10px 0; font-size:11.5px; color:var(--muted)">Inicie o preenchimento ou clique em <strong>Carregar Demonstração</strong> no topo para testar com o laudo de Maceió/AL.</p>
+        <p style="margin:0 0 10px 0; font-size:11.5px; color:var(--muted)">Inicie o preenchimento ou clique em <strong>Carregar Demonstração (São Paulo)</strong> no topo para testar com o laudo completo de São Paulo/SP.</p>
         <button type="button" class="btn small" style="width:100%; justify-content:center;" onclick="HAS_USER_INTERACTED=true; updateValidation();">
           Verificar pendências
         </button>
@@ -8927,12 +8754,12 @@ const recalculationObserver = new MutationObserver(muts => {
    ================================================================ */
 
 
-function loadMaceioDemo() {
+function loadSaoPauloDemo() {
   HAS_USER_INTERACTED = true;
   IS_IMPORTING = true;
   try {
-    const res = applyAssessment(MACEIO_DEMO_DATA);
-    setAssessmentFileStatus('ok', '✅ Demonstração de Maceió/AL carregada com sucesso! Todos os 5 passos foram validados e o laudo completo está pronto.');
+    applyAssessment(SAO_PAULO_DEMO_DATA);
+    setAssessmentFileStatus('ok', '✅ Demonstração de São Paulo/SP carregada com sucesso! Todos os 5 passos foram validados e o laudo completo (IBAPE/SP 2011) está pronto.');
     goToStep(5);
     recalculateAll();
   } catch (e) {
@@ -8946,7 +8773,6 @@ initializeRegionalProfiles();
 applyRegionalProfile(true);
 loadIndexData();
 renderIndexData();
-renderLocalBuildingCatalog(DEFAULT_ALAGOAS_BUILDING_CLASSES);
 if ($('#av-mes') && !$('#av-mes').value) $('#av-mes').value = '2024-06';
 if ($('#av-data-vistoria') && !$('#av-data-vistoria').value) $('#av-data-vistoria').value = new Date().toISOString().slice(0, 10);
 if ($('#av-tipo-vistoria') && !$('#av-tipo-vistoria').value) $('#av-tipo-vistoria').value = 'Presencial completa';
@@ -8980,7 +8806,7 @@ updateAdditionalFactors();
 renumberStepper();
 enhanceFormGuidance(document);
 enhanceAllSelects(document);
-$('#btn-carregar-demo').addEventListener('click', loadMaceioDemo);
+$('#btn-carregar-demo').addEventListener('click', loadSaoPauloDemo);
 
 $$('.pendencias-step-tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
