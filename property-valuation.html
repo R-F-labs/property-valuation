@@ -2807,6 +2807,7 @@ function buildLocalIndexBlock(container, prefixo) {
   h1.appendChild(g2);
 
   container.appendChild(h1);
+  if (typeof enhanceFormGuidance === 'function') enhanceFormGuidance(container);
 }
 
 buildLocalIndexBlock($('#av-il-bloco .il-corpo'), 'av');
@@ -3302,6 +3303,7 @@ function createComparableCard() {
   iEndereco.addEventListener('input', atualizarResumo);
   sConsiderar.addEventListener('change', atualizarResumo);
 
+  if (typeof enhanceFormGuidance === 'function') enhanceFormGuidance(d);
   return d;
 }
 
@@ -3335,8 +3337,14 @@ function updateAdditionalFactors() {
   const at2 = a2 !== '' && a2.toLowerCase() !== 'não' && a2.toLowerCase() !== 'nao';
   $$('.so-adic1').forEach(n => { n.hidden = !at1; });
   $$('.so-adic2').forEach(n => { n.hidden = !at2; });
-  $$('.so-adic1 label').forEach(l => { l.textContent = at1 ? a1 + ' — valor' : 'Fator Adicional 1 — valor'; });
-  $$('.so-adic2 label').forEach(l => { l.textContent = at2 ? a2 + ' — valor' : 'Fator Adicional 2 — valor'; });
+  $$('.so-adic1 label').forEach(l => {
+    l.textContent = at1 ? a1 + ' — valor' : 'Fator Adicional 1 — valor';
+    if (typeof enhanceFormGuidance === 'function') enhanceFormGuidance(l.parentElement);
+  });
+  $$('.so-adic2 label').forEach(l => {
+    l.textContent = at2 ? a2 + ' — valor' : 'Fator Adicional 2 — valor';
+    if (typeof enhanceFormGuidance === 'function') enhanceFormGuidance(l.parentElement);
+  });
 }
 $('#av-adic1-nome').addEventListener('input', updateAdditionalFactors);
 $('#av-adic2-nome').addEventListener('input', updateAdditionalFactors);
@@ -6860,8 +6868,8 @@ function calculateTargetUnitValue(c, geo, rotulo) {
 
 function createLandlockedRow() {
   const tr = el('tr');
-  tr.appendChild(el('td', {}, [el('input', { type: 'text', 'data-campo': 'descricao' })]));
-  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '0.01', min: '0', 'data-campo': 'area' })]));
+  tr.appendChild(el('td', {}, [el('input', { type: 'text', 'data-campo': 'descricao', placeholder: 'ex.: Gleba fundos encravada' })]));
+  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '0.01', min: '0', 'data-campo': 'area', placeholder: 'ex.: 85.00' })]));
   tr.appendChild(el('td', { class: 'num' }, [el('div', { class: 'derived', 'data-calc': 'valor', text: '—' })]));
   const btn = el('button', { class: 'btn small ghost', type: 'button', text: 'Remover' });
   btn.addEventListener('click', () => { tr.remove(); markDirty(); recalculateAll(); });
@@ -6871,9 +6879,9 @@ function createLandlockedRow() {
 
 function createRemainderRow() {
   const tr = el('tr');
-  tr.appendChild(el('td', {}, [el('input', { type: 'text', 'data-campo': 'descricao' })]));
-  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '0.01', min: '0', 'data-campo': 'area' })]));
-  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '0.01', min: '0', 'data-campo': 'frente' })]));
+  tr.appendChild(el('td', {}, [el('input', { type: 'text', 'data-campo': 'descricao', placeholder: 'ex.: Remanescente lado direito' })]));
+  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '0.01', min: '0', 'data-campo': 'area', placeholder: 'ex.: 180.00' })]));
+  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '0.01', min: '0', 'data-campo': 'frente', placeholder: 'ex.: 8.00' })]));
   const sel = el('select', { 'data-campo': 'esquina' });
   ['Não', 'Sim'].forEach(o => sel.appendChild(el('option', { text: o })));
   tr.appendChild(el('td', {}, [sel]));
@@ -6881,35 +6889,37 @@ function createRemainderRow() {
   const btn = el('button', { class: 'btn small ghost', type: 'button', text: 'Remover' });
   btn.addEventListener('click', () => { tr.remove(); markDirty(); recalculateAll(); });
   tr.appendChild(el('td', {}, [btn]));
+  enhanceAllSelects(tr);
   return tr;
 }
 
 function createExpropriatedImprovementRow() {
   const tr = el('tr');
-  tr.appendChild(el('td', {}, [el('input', { type: 'text', 'data-campo': 'descricao' })]));
-  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '0.01', min: '0', 'data-campo': 'area' })]));
-  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '1', min: '0', 'data-campo': 'idade' })]));
+  tr.appendChild(el('td', {}, [el('input', { type: 'text', 'data-campo': 'descricao', placeholder: 'ex.: Edícula atingida' })]));
+  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '0.01', min: '0', 'data-campo': 'area', placeholder: 'ex.: 60.00' })]));
+  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '1', min: '0', 'data-campo': 'idade', placeholder: 'ex.: 15' })]));
   const sc = el('select', { 'data-campo': 'classificacao' }); populateSelect(sc, activeBuildingClasses(), true, '');
   const si = el('select', { 'data-campo': 'intervalo' }); populateSelect(si, VALUE_RANGE_TABLE, true, '');
   const se = el('select', { 'data-campo': 'estado' }); populateSelect(se, CONSERVATION_TABLE, true, '');
   [sc, si, se].forEach(s => tr.appendChild(el('td', {}, [s])));
   tr.appendChild(el('td', { class: 'num' }, [el('div', { class: 'derived', 'data-calc': 'valor', text: '—' })]));
-  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '1', min: '0', max: '100', 'data-campo': 'pct', placeholder: '%' })]));
+  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '1', min: '0', max: '100', 'data-campo': 'pct', placeholder: 'ex.: 100' })]));
   tr.appendChild(el('td', { class: 'num' }, [el('div', { class: 'derived', 'data-calc': 'inden', text: '—' })]));
   const btn = el('button', { class: 'btn small ghost', type: 'button', text: 'Remover' });
   btn.addEventListener('click', () => { tr.remove(); markDirty(); recalculateAll(); });
   tr.appendChild(el('td', {}, [btn]));
+  enhanceAllSelects(tr);
   return tr;
 }
 
 function createExpropriatedAccessoryRow() {
   const tr = el('tr');
-  tr.appendChild(el('td', {}, [el('input', { type: 'text', 'data-campo': 'descricao' })]));
-  tr.appendChild(el('td', {}, [el('input', { type: 'text', 'data-campo': 'unidade' })]));
-  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '0.01', min: '0', 'data-campo': 'quantidade' })]));
-  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '0.01', min: '0', 'data-campo': 'custo' })]));
+  tr.appendChild(el('td', {}, [el('input', { type: 'text', 'data-campo': 'descricao', placeholder: 'ex.: Muro frontal atingido' })]));
+  tr.appendChild(el('td', {}, [el('input', { type: 'text', 'data-campo': 'unidade', placeholder: 'ex.: m, m², un' })]));
+  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '0.01', min: '0', 'data-campo': 'quantidade', placeholder: 'ex.: 12.00' })]));
+  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '0.01', min: '0', 'data-campo': 'custo', placeholder: 'ex.: 240.00' })]));
   tr.appendChild(el('td', { class: 'num' }, [el('div', { class: 'derived', 'data-calc': 'valor', text: '—' })]));
-  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '1', min: '0', max: '100', 'data-campo': 'pct', placeholder: '%' })]));
+  tr.appendChild(el('td', {}, [el('input', { type: 'number', step: '1', min: '0', max: '100', 'data-campo': 'pct', placeholder: 'ex.: 100' })]));
   tr.appendChild(el('td', { class: 'num' }, [el('div', { class: 'derived', 'data-calc': 'inden', text: '—' })]));
   const btn = el('button', { class: 'btn small ghost', type: 'button', text: 'Remover' });
   btn.addEventListener('click', () => { tr.remove(); markDirty(); recalculateAll(); });
